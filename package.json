@@ -5,10 +5,11 @@
   "description": "Unofficial TEF/TCF Canada exam simulator (Phase 1: writing expression, AI-assisted scoring)",
   "scripts": {
     "dev": "next dev",
+    "lmstudio": "node scripts/lmstudio-cli.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test src/lib/ai/*.test.ts",
+    "test": "tsx --test src/lib/ai/*.test.ts && node --test scripts/lmstudio-cli-lib.test.mjs",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
