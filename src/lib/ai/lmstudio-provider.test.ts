@@ -1,6 +1,24 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { SCORING_SCHEMA } from "./schema";
+
+const requestSchema = {
+  ...SCORING_SCHEMA,
+  properties: {
+    ...SCORING_SCHEMA.properties,
+    feedbackText: { ...SCORING_SCHEMA.properties.feedbackText, maxLength: 400 },
+    strengthsHighlighted: {
+      type: "array",
+      maxItems: 4,
+      items: { type: "string", maxLength: 120 },
+    },
+    improvementAreas: {
+      type: "array",
+      maxItems: 4,
+      items: { type: "string", maxLength: 120 },
+    },
+  },
+};
 import { createLmStudioProvider } from "./lmstudio-provider";
 
 const scoringJson = JSON.stringify({
@@ -47,7 +65,7 @@ describe("LM Studio scoring provider", () => {
     assert.deepEqual(calls[0].body, {
       model: "qwen3-30b-a3b-instruct-2507-mlx",
       temperature: 0,
-      max_tokens: 2048,
+      max_tokens: 500,
       messages: [
         { role: "system", content: "rubrique" },
         { role: "user", content: "réponse du candidat" },
@@ -57,7 +75,7 @@ describe("LM Studio scoring provider", () => {
         json_schema: {
           name: "scoring_result",
           strict: true,
-          schema: SCORING_SCHEMA,
+                schema: requestSchema,
         },
       },
     });

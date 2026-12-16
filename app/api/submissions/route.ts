@@ -60,13 +60,20 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  const scoring = await scoreWritingTask({
-    taskTemplate,
-    promptItem,
-    textResponse,
-    wordCount,
-    wordCountMet,
-  });
+  let scoring;
+  try {
+    scoring = await scoreWritingTask({
+      taskTemplate,
+      promptItem,
+      textResponse,
+      wordCount,
+      wordCountMet,
+    });
+  } catch (error) {
+    await prisma.taskSubmission.delete({ where: { id: submission.id } }).catch(() => undefined);
+    const message = error instanceof Error ? error.message : "La correction a échoué.";
+    return NextResponse.json({ error: message }, { status: 503 });
+  }
 
   const scoringResult = await prisma.scoringResult.create({
     data: {

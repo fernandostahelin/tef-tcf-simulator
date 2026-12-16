@@ -3,6 +3,47 @@ import type { ScoringProvider } from "./types";
 
 const DEFAULT_BASE_URL = "http://localhost:1234/v1";
 
+// Local models will write until max_tokens if string fields are unbounded, which
+// cuts the JSON mid-string. Keep the shared rubric schema and only add limits here.
+const LMSTUDIO_SCHEMA = {
+  ...SCORING_SCHEMA,
+  properties: {
+    ...SCORING_SCHEMA.properties,
+    feedbackText: { ...SCORING_SCHEMA.properties.feedbackText, maxLength: 400 },
+    strengthsHighlighted: {
+      type: "array",
+      maxItems: 4,
+      items: { type: "string", maxLength: 120 },
+    },
+    improvementAreas: {
+      type: "array",
+      maxItems: 4,
+      items: { type: "string", maxLength: 120 },
+    },
+  },
+};
+
+function usableScoringText(text: string): string {
+  const trimmed = text.trim();
+  try {
+    JSON.parse(trimmed);
+    return trimmed;
+  } catch {
+    const start = trimmed.indexOf("{");
+    const end = trimmed.lastIndexOf("}");
+    if (start >= 0 && end > start) {
+      const slice = trimmed.slice(start, end + 1);
+      try {
+        JSON.parse(slice);
+        return slice;
+      } catch {
+        // Fall through to the French error.
+      }
+    }
+    throw new Error("Le modèle local n'a pas renvoyé un JSON de correction utilisable.");
+  }
+}
+
 export type LmStudioProviderOptions = {
   baseUrl?: string;
   modelId?: string;
@@ -35,7 +76,7 @@ export function createLmStudioProvider(options: LmStudioProviderOptions = {}): S
           body: JSON.stringify({
             model: modelId,
             temperature: 0,
-            max_tokens: 2048,
+            max_tokens: 500,
             messages: [
               { role: "system", content: system },
               { role: "user", content: userContent },
@@ -45,7 +86,7 @@ export function createLmStudioProvider(options: LmStudioProviderOptions = {}): S
               json_schema: {
                 name: "scoring_result",
                 strict: true,
-                schema: SCORING_SCHEMA,
+                schema: LMSTUDIO_SCHEMA,
               },
             },
           }),
@@ -74,7 +115,7 @@ export function createLmStudioProvider(options: LmStudioProviderOptions = {}): S
       if (!text) {
         throw new Error("Aucune réponse de correction reçue (LM Studio).");
       }
-      return text;
+      return usableScoringText(text);
     },
   };
 }
