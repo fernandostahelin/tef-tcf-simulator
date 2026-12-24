@@ -12,6 +12,7 @@ import {
   pickMcqQuestionForTask,
 } from "./content";
 import { isMcqSectionType, isMcqTaskType } from "./content-types";
+import { toPublicMcqQuestion } from "./listening-public";
 
 describe("reading content loading", () => {
   it("loads TCF and TEF reading sections with six reading_mcq tasks", () => {
@@ -98,5 +99,14 @@ describe("MCQ and CLB scoring", () => {
     assert.ok(question);
     assert.equal(question.correctChoiceId === "b", true);
     assert.equal("a" === question.correctChoiceId, false);
+  });
+
+  it("strips the reading answer key before sending a question to the client", () => {
+    const question = getMcqQuestion("tcf-ce-q1a");
+    assert.ok(question);
+    const publicQuestion = toPublicMcqQuestion(question);
+    assert.equal("correctChoiceId" in publicQuestion, false);
+    assert.equal(publicQuestion.stimulusType, "text");
+    assert.equal(publicQuestion.stimulusContent, question.stimulusContent);
   });
 });
