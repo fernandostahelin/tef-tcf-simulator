@@ -14,11 +14,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![AI-assisted scoring](https://img.shields.io/badge/AI--assisted-scoring-6366F1)](#choosing-an-ai-provider)
 
-Timed, no-backtrack practice for listening, reading, and writing ·
+Timed, no-backtrack practice for listening, reading, writing, and speaking ·
 auto-scored MCQ + AI-assisted NCLC/CLB scoring · original content
 only, never real exam questions
 
-[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Listening Audio](#listening-comprehension-audio) · [Choosing an AI Provider](#choosing-an-ai-provider) · [Run on a Mac with LM Studio](#run-on-a-mac-with-lm-studio) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Listening Audio](#listening-comprehension-audio) · [Speaking and the microphone](#speaking-and-the-microphone) · [Choosing an AI Provider](#choosing-an-ai-provider) · [Run on a Mac with LM Studio](#run-on-a-mac-with-lm-studio) · [Contributing](#contributing)
 
 </div>
 
@@ -33,9 +33,8 @@ in an open, collaborative way — replicating the format, timing, and
 structure of the real exams as closely as possible, and estimating a level
 (NCLC/CLB) via AI-assisted scoring.
 
-**Status:** under development — Phase 1 (writing expression) shipped, Phase 2
-(listening and reading comprehension) shipped. Speaking expression is the
-remaining Stage 3 work.
+**Status:** all 4 exam sections are shipped — Listening, Reading, Writing, and
+Speaking — for unofficial TCF Canada practice, with TEF Canada compatibility.
 
 ## Quick Start
 
@@ -65,8 +64,8 @@ npm run dev
 ```
 
 Open **http://localhost:3000**, pick an exam and target level, and complete
-the simulation — listening comprehension, then reading comprehension, then
-the writing section, back-to-back, same order as the real exam. First time through, you'll be
+the simulation — listening, then reading, then writing, then speaking,
+back-to-back, same order as the real exam. First time through, you'll be
 offered a short walkthrough explaining how the simulation works — it's
 optional and only ever shown once per browser.
 
@@ -93,11 +92,15 @@ nothing else to clean up (SQLite is a local file, no background services).
   (announcements, emails, workplace and community notices, articles, and
   editorials), one multiple-choice question each, with per-task timing and
   automatic scoring.
-- **Writing expression** comes last: an AI model scores your text based on
+- **Writing expression** comes next: an AI model scores your text based on
   the real evaluation criteria (linguistic, pragmatic, sociolinguistic) and
   estimates your NCLC/CLB level.
-- Results show a score per section (listening, reading, writing) plus a
-  combined overall estimate.
+- **Speaking expression** is last: TCF Canada has 3 tasks (directed interview,
+  interaction, opinion); TEF Canada has Section A (obtain information) and
+  Section B (convince a friend). You can record with the browser microphone,
+  review the clip, and keep a live or typed transcript.
+- Results show a score per section (Listening, Reading, Writing, Speaking)
+  plus a combined overall estimate.
 - **The score is an educational estimate, not an official evaluation.**
 
 ## Listening comprehension audio
@@ -141,16 +144,40 @@ npm run generate:audio:omnivoice
 installed, otherwise `edge-tts`. Files land in
 `public/audio/{tef,tcf}/comprehension_orale/` (gitignored).
 
+## Speaking and the microphone
+
+Speaking tasks ask for microphone access so the simulator can record your
+answer with `MediaRecorder`. The browser may also use speech-to-text
+(`SpeechRecognition` / `webkitSpeechRecognition`) to draft a French
+transcript. If you refuse the microphone, or the browser has no Web Speech
+API, type or paste the transcript and submit — the task can still be scored.
+
+Recordings stay on this machine under `data/speaking-audio/` (gitignored).
+They are used for playback on the results page and, when Google AI Studio is
+selected, for multimodal scoring.
+
+**Google AI Studio (`gemini`, default):** when a clip is recorded, Gemini
+receives the audio directly and scores fluency/pronunciation, lexical range,
+morphosyntax, and task fulfillment. If there is no audio, or a text-only
+Gemma model is selected, scoring falls back to the transcript.
+
+**Local (`lmstudio` / `ollama`) and other text providers (`anthropic` /
+`openai`):** scoring uses the transcript and the same speaking rubric. The
+feedback states clearly when pronunciation was not assessed from audio.
+
 ## Stack
 
 Next.js (App Router) · TypeScript · Tailwind · Prisma (SQLite in dev,
-Postgres in production) · pluggable AI scoring (Gemini by default) ·
-browser French TTS with optional edge-tts / OmniVoice listening audio
+Postgres in production) · pluggable AI scoring (Gemini by default, including
+multimodal speaking audio) · browser French TTS with optional edge-tts /
+OmniVoice listening audio · browser microphone recording for speaking
 
 ## Choosing an AI provider
 
 Scoring goes through a pluggable provider (`src/lib/ai`), picked via the
-`AI_PROVIDER` env var. Only the selected provider's key is required.
+`AI_PROVIDER` env var. Only the selected provider's key is required. Gemini
+is the default and is the only provider that can score speaking from the
+audio clip itself; the others score the transcript.
 
 | `AI_PROVIDER` | Needs | Notes |
 | --- | --- | --- |
@@ -186,7 +213,9 @@ If `lms` is missing, run `~/.lmstudio/bin/lms bootstrap`.
 
 The easiest way to contribute is by adding new practice prompts under
 `/content` — see `docs/data-schema.md` for the expected `PromptItem` format.
-All content must be original (CC-BY-SA license).
+All content must be original (CC-BY-SA license). New speaking prompts belong
+in `content/{tcf,tef}/expression_orale/prompts.json` and must start as
+`reviewStatus: "draft"` until a maintainer reviews them.
 
 ## License
 

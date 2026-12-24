@@ -1,4 +1,4 @@
-export const PROVIDER_IDS = ["gemini", "anthropic", "openai", "lmstudio", "ollama"] as const;
+export const PROVIDER_IDS = ["gemini", "anthropic", "openai", "lmstudio", "ollama", "mock"] as const;
 export type ProviderId = (typeof PROVIDER_IDS)[number];
 export type EnvMap = Record<string, string | undefined>;
 
@@ -29,6 +29,8 @@ export function defaultModelId(providerId: string, env: EnvMap = process.env): s
       return env.LMSTUDIO_SCORING_MODEL?.trim() || "";
     case "ollama":
       return env.OLLAMA_SCORING_MODEL?.trim() || "llama3.1";
+    case "mock":
+      return "mock-scorer";
     default:
       return "";
   }

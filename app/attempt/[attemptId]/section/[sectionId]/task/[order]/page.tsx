@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { TaskTemplate } from "@/lib/content-types";
+import { isSpeakingTaskType } from "@/lib/content-types";
 import { type AttemptState, advanceToSection, loadAttemptState, saveAttemptState } from "@/lib/client-state";
 import { WritingTaskView } from "@/components/WritingTaskView";
 import { ListeningTaskView } from "@/components/ListeningTaskView";
 import { ReadingTaskView } from "@/components/ReadingTaskView";
+import { SpeakingTaskView } from "@/components/SpeakingTaskView";
 import type { SubmitResult, TaskViewHandle } from "@/components/task-view-types";
 
 function formatTime(totalSeconds: number): string {
@@ -125,6 +127,7 @@ export default function TaskPage() {
 
   const isListening = taskTemplate.type === "listening_mcq";
   const isReading = taskTemplate.type === "reading_mcq";
+  const isSpeaking = isSpeakingTaskType(taskTemplate.type);
 
   return (
     <div className="space-y-6">
@@ -138,7 +141,11 @@ export default function TaskPage() {
               ? "Compréhension orale — question à choix multiple"
               : isReading
                 ? "Compréhension écrite — question à choix multiple"
-                : `Registre attendu : ${taskTemplate.register} · ${taskTemplate.minWords}-${taskTemplate.maxWords} mots`}
+                : isSpeaking
+                  ? `Expression orale · registre ${taskTemplate.register}${
+                      taskTemplate.prepMin ? ` · préparation ${taskTemplate.prepMin} min` : ""
+                    }`
+                  : `Registre attendu : ${taskTemplate.register} · ${taskTemplate.minWords}-${taskTemplate.maxWords} mots`}
           </p>
         </div>
         <div
@@ -161,6 +168,15 @@ export default function TaskPage() {
         />
       ) : isReading ? (
         <ReadingTaskView
+          key={taskTemplate.id}
+          ref={viewRef}
+          state={state}
+          taskTemplate={taskTemplate}
+          onCacheUpdate={setState}
+          onSubmitted={(result) => handleSubmitted(taskTemplate.id, result)}
+        />
+      ) : isSpeaking ? (
+        <SpeakingTaskView
           key={taskTemplate.id}
           ref={viewRef}
           state={state}

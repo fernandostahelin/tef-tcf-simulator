@@ -5,9 +5,21 @@ import type { ScoringProvider } from "./types";
 
 export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
 
+export type GeminiInlineAudio = {
+  mimeType: string;
+  data: string;
+};
+
+export type GeminiContentPart = {
+  text?: string;
+  inlineData?: GeminiInlineAudio;
+};
+
+export type GeminiContents = string | GeminiContentPart[];
+
 export type GeminiGenerateContent = (params: {
   model: string;
-  contents: string;
+  contents: GeminiContents;
   config?: {
     systemInstruction?: string;
     responseMimeType?: string;
@@ -40,6 +52,14 @@ ${JSON.stringify(SCORING_SCHEMA)}
 ${userContent}`;
 }
 
+function withAudioContents(contents: GeminiContents, audio?: GeminiInlineAudio): GeminiContents {
+  if (!audio) return contents;
+  if (typeof contents === "string") {
+    return [{ text: contents }, { inlineData: audio }];
+  }
+  return [...contents, { inlineData: audio }];
+}
+
 /** Gemma 3 and earlier reject systemInstruction and JSON mode on Google AI Studio. */
 export function geminiNeedsPromptJsonFallback(modelId: string): boolean {
   return /(?:^|\/)gemma-[123](?:-|$)/i.test(modelId);
@@ -62,73 +82,90 @@ export function createGeminiProvider(options: GeminiProviderOptions = {}): Scori
       return client.models.generateContent(params);
     });
 
+  async function runScore(
+    system: string,
+    userContent: string,
+    audio?: GeminiInlineAudio,
+  ): Promise<string> {
+    const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY;
+    if (!options.generateContent && !apiKey) {
+      throw new Error(
+        "GEMINI_API_KEY manquant — créez une clé gratuite sur https://aistudio.google.com/apikey et ajoutez-la dans .env.local.",
+      );
+    }
+
+    const promptOnlyAttempt = {
+      contents: withAudioContents(promptOnlyContents(system, userContent), audio),
+    };
+    const attempts: Array<{
+      contents: GeminiContents;
+      config?: {
+        systemInstruction?: string;
+        responseMimeType?: string;
+        responseJsonSchema?: unknown;
+      };
+    }> = geminiNeedsPromptJsonFallback(modelId)
+      ? [promptOnlyAttempt]
+      : [
+          {
+            contents: withAudioContents(userContent, audio),
+            config: {
+              systemInstruction: system,
+              responseMimeType: "application/json",
+              responseJsonSchema: SCORING_SCHEMA,
+            },
+          },
+          {
+            contents: withAudioContents(userContent, audio),
+            config: {
+              systemInstruction: system,
+              responseMimeType: "application/json",
+            },
+          },
+          promptOnlyAttempt,
+        ];
+
+    let lastError: unknown;
+    for (const [index, attempt] of attempts.entries()) {
+      try {
+        const response = await generateContent({
+          model: modelId,
+          contents: attempt.contents,
+          config: attempt.config,
+        });
+        const text = response.text?.trim();
+        if (!text) {
+          throw new Error("Aucune réponse de correction reçue (Gemini).");
+        }
+        return extractJsonObject(text);
+      } catch (error) {
+        lastError = error;
+        const canFallback = index < attempts.length - 1 && isGeminiCapabilityError(error);
+        if (!canFallback) {
+          throw error instanceof Error ? error : new Error(errorMessage(error));
+        }
+      }
+    }
+
+    throw lastError instanceof Error
+      ? lastError
+      : new Error("Aucune réponse de correction reçue (Gemini).");
+  }
+
   return {
     id: "gemini",
     modelId,
-    async score(system, userContent) {
-      const apiKey = options.apiKey ?? process.env.GEMINI_API_KEY;
-      if (!options.generateContent && !apiKey) {
-        throw new Error(
-          "GEMINI_API_KEY manquant — créez une clé gratuite sur https://aistudio.google.com/apikey et ajoutez-la dans .env.local.",
-        );
+    score(system, userContent) {
+      return runScore(system, userContent);
+    },
+    async scoreWithAudio(system, userContent, audio) {
+      if (geminiNeedsPromptJsonFallback(modelId)) {
+        return runScore(system, userContent);
       }
-
-      const promptOnlyAttempt = {
-        contents: promptOnlyContents(system, userContent),
-      };
-      const attempts: Array<{
-        contents: string;
-        config?: {
-          systemInstruction?: string;
-          responseMimeType?: string;
-          responseJsonSchema?: unknown;
-        };
-      }> = geminiNeedsPromptJsonFallback(modelId)
-        ? [promptOnlyAttempt]
-        : [
-            {
-              contents: userContent,
-              config: {
-                systemInstruction: system,
-                responseMimeType: "application/json",
-                responseJsonSchema: SCORING_SCHEMA,
-              },
-            },
-            {
-              contents: userContent,
-              config: {
-                systemInstruction: system,
-                responseMimeType: "application/json",
-              },
-            },
-            promptOnlyAttempt,
-          ];
-
-      let lastError: unknown;
-      for (const [index, attempt] of attempts.entries()) {
-        try {
-          const response = await generateContent({
-            model: modelId,
-            contents: attempt.contents,
-            config: attempt.config,
-          });
-          const text = response.text?.trim();
-          if (!text) {
-            throw new Error("Aucune réponse de correction reçue (Gemini).");
-          }
-          return extractJsonObject(text);
-        } catch (error) {
-          lastError = error;
-          const canFallback = index < attempts.length - 1 && isGeminiCapabilityError(error);
-          if (!canFallback) {
-            throw error instanceof Error ? error : new Error(errorMessage(error));
-          }
-        }
-      }
-
-      throw lastError instanceof Error
-        ? lastError
-        : new Error("Aucune réponse de correction reçue (Gemini).");
+      return runScore(system, userContent, {
+        mimeType: audio.mimeType,
+        data: audio.base64,
+      });
     },
   };
 }

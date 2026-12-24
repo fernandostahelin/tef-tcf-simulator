@@ -1,0 +1,12 @@
+{
+  "id": "tcf-expression-orale",
+  "examId": "tcf-canada",
+  "type": "expression_orale",
+  "durationMin": 12,
+  "taskTemplateIds": ["tcf-eo-task-1", "tcf-eo-task-2", "tcf-eo-task-3"],
+  "allowBacktrack": false,
+  "toolsAllowed": {
+    "dictionary": false,
+    "spellcheck": false
+  }
+}

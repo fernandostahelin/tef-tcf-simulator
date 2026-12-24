@@ -26,6 +26,18 @@ interface WritingSubmission {
   scoringResult: WritingScoringResult | null;
 }
 
+interface SpeakingSubmission {
+  id: string;
+  taskTemplateId: string;
+  taskType?: string;
+  transcript: string | null;
+  wordCount: number | null;
+  timeSpentSeconds: number;
+  hasAudio: boolean;
+  audioUrl: string | null;
+  scoringResult: WritingScoringResult | null;
+}
+
 interface McqChoice {
   id: string;
   text: string;
@@ -45,10 +57,14 @@ interface McqSubmission {
   isCorrect: boolean | null;
 }
 
-type SectionSubmission = WritingSubmission | McqSubmission;
+type SectionSubmission = WritingSubmission | McqSubmission | SpeakingSubmission;
 
 function isMcqSubmission(s: SectionSubmission): s is McqSubmission {
   return "isCorrect" in s;
+}
+
+function isSpeakingSubmission(s: SectionSubmission): s is SpeakingSubmission {
+  return "transcript" in s;
 }
 
 interface SectionResult {
@@ -68,9 +84,10 @@ interface AttemptResults {
 }
 
 const SECTION_LABELS: Record<string, string> = {
-  comprehension_orale: "Compréhension orale",
-  comprehension_ecrite: "Compréhension écrite",
-  expression_ecrite: "Expression écrite",
+  comprehension_orale: "Listening — Compréhension orale",
+  comprehension_ecrite: "Reading — Compréhension écrite",
+  expression_ecrite: "Writing — Expression écrite",
+  expression_orale: "Speaking — Expression orale",
 };
 
 export default function ResultsPage() {
@@ -164,6 +181,79 @@ export default function ResultsPage() {
                       );
                     })}
                   </ul>
+                </div>
+              ) : isSpeakingSubmission(s) ? (
+                <div key={s.id} className="rounded-lg border border-slate-200 bg-white p-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-medium text-slate-900">Tâche {i + 1}</h3>
+                    {s.scoringResult && (
+                      <span className="rounded-md bg-slate-900 px-2.5 py-1 text-xs font-medium text-white">
+                        NCLC {s.scoringResult.estimatedNclc.toFixed(1)}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {s.wordCount ?? 0} mots transcrits
+                    {s.hasAudio ? " · enregistrement audio disponible" : " · transcription seule"}
+                  </p>
+                  {s.audioUrl && (
+                    <audio controls src={s.audioUrl} className="mt-3 w-full">
+                      Lecture de l&rsquo;enregistrement
+                    </audio>
+                  )}
+                  {s.transcript && (
+                    <p className="mt-3 whitespace-pre-wrap rounded-md bg-slate-50 p-3 text-sm text-slate-700">
+                      {s.transcript}
+                    </p>
+                  )}
+                  {s.scoringResult && (
+                    <div className="mt-3 space-y-3">
+                      <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                        <div className="rounded-md bg-slate-50 p-2">
+                          <div className="text-slate-500">Lexique et morphosyntaxe</div>
+                          <div className="font-semibold text-slate-900">
+                            {s.scoringResult.linguistic.toFixed(1)}/10
+                          </div>
+                        </div>
+                        <div className="rounded-md bg-slate-50 p-2">
+                          <div className="text-slate-500">Adéquation à la tâche</div>
+                          <div className="font-semibold text-slate-900">
+                            {s.scoringResult.pragmatic.toFixed(1)}/10
+                          </div>
+                        </div>
+                        <div className="rounded-md bg-slate-50 p-2">
+                          <div className="text-slate-500">Aisance et prononciation</div>
+                          <div className="font-semibold text-slate-900">
+                            {s.scoringResult.sociolinguistic?.toFixed(1) ?? "—"}/10
+                          </div>
+                        </div>
+                      </div>
+                      <p className="text-sm text-slate-700">{s.scoringResult.feedbackText}</p>
+                      {s.scoringResult.strengthsHighlighted.length > 0 && (
+                        <div>
+                          <p className="text-xs font-medium text-emerald-700">Points forts</p>
+                          <ul className="list-inside list-disc text-sm text-slate-700">
+                            {s.scoringResult.strengthsHighlighted.map((str, idx) => (
+                              <li key={idx}>{str}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {s.scoringResult.improvementAreas.length > 0 && (
+                        <div>
+                          <p className="text-xs font-medium text-amber-700">Axes d&rsquo;amélioration</p>
+                          <ul className="list-inside list-disc text-sm text-slate-700">
+                            {s.scoringResult.improvementAreas.map((str, idx) => (
+                              <li key={idx}>{str}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      <p className="text-xs text-slate-400">
+                        Confiance de l&rsquo;estimation : {s.scoringResult.confidence}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div key={s.id} className="rounded-lg border border-slate-200 bg-white p-4">

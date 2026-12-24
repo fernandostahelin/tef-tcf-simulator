@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tcf-eo-task-1-a2-01",
+    "taskTemplateId": "tcf-eo-task-1",
+    "cecrLevel": "A2",
+    "title": "Votre quotidien dans votre ville",
+    "promptText": "Présentez-vous brièvement, puis parlez de votre vie de tous les jours : où vous habitez, ce que vous faites en semaine, et une activité que vous aimez le week-end.",
+    "tags": ["vie quotidienne", "présentation"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-1-b1-01",
+    "taskTemplateId": "tcf-eo-task-1",
+    "cecrLevel": "B1",
+    "title": "Votre parcours et vos projets",
+    "promptText": "Parlez de votre parcours d'études ou de travail. Expliquez ce qui vous a amené à apprendre le français et ce que vous aimeriez faire dans les prochaines années.",
+    "tags": ["travail", "études", "projets"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-1-b2-01",
+    "taskTemplateId": "tcf-eo-task-1",
+    "cecrLevel": "B2",
+    "title": "Une expérience qui vous a fait grandir",
+    "promptText": "Racontez une expérience personnelle ou professionnelle qui vous a fait changer d'avis ou progresser. Expliquez le contexte, ce qui s'est passé, et ce que vous en retenez aujourd'hui.",
+    "tags": ["récit", "expérience"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-2-a2-01",
+    "taskTemplateId": "tcf-eo-task-2",
+    "cecrLevel": "A2",
+    "title": "Un cours de cuisine du quartier",
+    "promptText": "Vous venez d'arriver dans un nouveau quartier et vous voulez vous inscrire à un cours de cuisine. Posez des questions à l'organisateur pour connaître les horaires, le prix, le matériel fourni, le niveau demandé et la façon de s'inscrire.",
+    "tags": ["loisirs", "vie quotidienne"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-2-b1-01",
+    "taskTemplateId": "tcf-eo-task-2",
+    "cecrLevel": "B1",
+    "title": "Un logement à louer près du travail",
+    "promptText": "Vous cherchez un logement meublé près de votre futur lieu de travail. Interrogez le propriétaire pour obtenir des précisions sur le loyer, les charges, les transports, les règles de l'immeuble, la durée du bail et les documents à fournir.",
+    "tags": ["logement", "travail"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-2-b2-01",
+    "taskTemplateId": "tcf-eo-task-2",
+    "cecrLevel": "B2",
+    "title": "Organiser une journée d'accueil pour nouveaux arrivants",
+    "promptText": "Une association locale prépare une journée d'accueil pour les nouveaux arrivants. Posez des questions au coordinateur pour comprendre le programme, le public visé, le budget, les bénévoles nécessaires, l'accessibilité du lieu et les suites prévues après l'événement.",
+    "tags": ["immigration", "communauté"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-3-b1-01",
+    "taskTemplateId": "tcf-eo-task-3",
+    "cecrLevel": "B1",
+    "title": "Les transports en commun en ville",
+    "promptText": "Selon vous, les villes devraient-elles rendre les transports en commun gratuits pour les habitants ? Donnez votre opinion, présentez des arguments et illustrez-les avec des exemples concrets.",
+    "tags": ["ville", "transport", "société"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-3-b2-01",
+    "taskTemplateId": "tcf-eo-task-3",
+    "cecrLevel": "B2",
+    "title": "Le bénévolat comme engagement citoyen",
+    "promptText": "Certaines personnes pensent que chacun devrait consacrer quelques heures par mois à une activité bénévole. Êtes-vous d'accord ? Développez un point de vue nuancé, avec des arguments et des exemples.",
+    "tags": ["société", "engagement"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-eo-task-3-c1-01",
+    "taskTemplateId": "tcf-eo-task-3",
+    "cecrLevel": "C1",
+    "title": "L'équilibre entre travail et vie personnelle",
+    "promptText": "Le droit à la déconnexion et la semaine de quatre jours sont de plus en plus discutés. Pensez-vous que ces mesures améliorent vraiment la qualité de vie, ou qu'elles créent de nouvelles inégalités ? Défendez votre point de vue de façon structurée.",
+    "tags": ["travail", "société"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  }
+]

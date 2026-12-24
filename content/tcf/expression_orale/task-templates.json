@@ -1,0 +1,59 @@
+[
+  {
+    "id": "tcf-eo-task-1",
+    "sectionId": "tcf-expression-orale",
+    "order": 1,
+    "type": "speaking_interview",
+    "durationMin": 2,
+    "prepMin": 0,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "vous",
+    "cecrLevelRange": ["A1", "B1"],
+    "instructionsTemplate": "Entretien dirigé : présentez-vous et répondez aux questions de l'examinateur sur votre vie quotidienne, vos études ou votre travail. Parlez clairement, sans préparation.",
+    "evaluationCriteria": [
+      "aisance et prononciation",
+      "étendue lexicale",
+      "morphosyntaxe",
+      "adéquation à la tâche et interaction"
+    ]
+  },
+  {
+    "id": "tcf-eo-task-2",
+    "sectionId": "tcf-expression-orale",
+    "order": 2,
+    "type": "speaking_interaction",
+    "durationMin": 5.5,
+    "prepMin": 2,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "vous",
+    "cecrLevelRange": ["A2", "B2"],
+    "instructionsTemplate": "Exercice en interaction : vous disposez de 2 minutes de préparation, puis de 3 minutes 30 pour obtenir des informations en posant des questions précises, comme si vous parliez à un interlocuteur.",
+    "evaluationCriteria": [
+      "aisance et prononciation",
+      "qualité et variété des questions",
+      "morphosyntaxe",
+      "capacité à obtenir les informations demandées"
+    ]
+  },
+  {
+    "id": "tcf-eo-task-3",
+    "sectionId": "tcf-expression-orale",
+    "order": 3,
+    "type": "speaking_opinion",
+    "durationMin": 4.5,
+    "prepMin": 0,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["B1", "C1"],
+    "instructionsTemplate": "Expression d'un point de vue : présentez et défendez votre opinion sur le sujet proposé, avec des arguments et des exemples, pendant 4 minutes 30.",
+    "evaluationCriteria": [
+      "aisance et prononciation",
+      "richesse lexicale",
+      "morphosyntaxe",
+      "cohérence de l'argumentation"
+    ]
+  }
+]

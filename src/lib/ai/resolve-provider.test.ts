@@ -38,6 +38,12 @@ describe("getScoringReadiness", () => {
     assert.equal(status.ready, true);
   });
 
+  it("treats the mock provider as ready without a live model", () => {
+    const status = getScoringReadiness({ AI_PROVIDER: "mock" });
+    assert.equal(status.providerId, "mock");
+    assert.equal(status.ready, true);
+  });
+
   it("requires a loaded LM Studio model id", () => {
     const status = getScoringReadiness({ AI_PROVIDER: "lmstudio" });
     assert.equal(status.ready, false);

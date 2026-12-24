@@ -21,7 +21,7 @@ Code is MIT licensed. Content (prompts, questions) is CC-BY-SA, versioned separa
 - **UI**: React, Tailwind
 - **Content data**: static JSON files under `/content`, no database
 - **User data**: Prisma + SQLite in dev / Postgres in production
-- **Writing scoring**: pluggable AI provider (`src/lib/ai`), selected via `AI_PROVIDER` env var (`gemini` | `anthropic` | `lmstudio` | `ollama` | `openai`), each sending the same explicit scoring rubric and returning structured JSON. Default is `gemini` (Google AI Studio free tier, `GEMINI_API_KEY`, model `gemini-flash-latest`). Gemma 3 IDs fall back to prompt-based JSON when the API rejects `systemInstruction` or structured output. `ollama` and `lmstudio` run fully locally (no API key, no data leaves the machine) for users who prefer not to send submissions to a third-party API. `lmstudio` talks to LM Studio's OpenAI-compatible server (`lms server start`, default `http://localhost:1234/v1`). `npm run lmstudio` is the Mac CLI that starts lms, loads a model, and boots the app. `npm run setup` creates `.env.local`, pushes the Prisma schema, and tries to generate listening audio.
+- **Writing and speaking scoring**: pluggable AI provider (`src/lib/ai`), selected via `AI_PROVIDER` env var (`gemini` | `anthropic` | `lmstudio` | `ollama` | `openai`), each sending the same explicit scoring rubric and returning structured JSON. Default is `gemini` (Google AI Studio free tier, `GEMINI_API_KEY`, model `gemini-flash-latest`). Gemini can score speaking from the recorded audio clip (multimodal inline audio); other providers, Gemma text models, and transcript-only submissions score the transcript and note that pronunciation was not audio-assessed. Gemma 3 IDs fall back to prompt-based JSON when the API rejects `systemInstruction` or structured output. `ollama` and `lmstudio` run fully locally (no API key, no data leaves the machine) for users who prefer not to send submissions to a third-party API. `lmstudio` talks to LM Studio's OpenAI-compatible server (`lms server start`, default `http://localhost:1234/v1`). `npm run lmstudio` is the Mac CLI that starts lms, loads a model, and boots the app. `npm run setup` creates `.env.local`, pushes the Prisma schema, and tries to generate listening audio. `AI_PROVIDER=mock` is reserved for automated tests and must not call a live model.
 
 ## Data architecture
 
@@ -43,9 +43,12 @@ Routing reflects this: task pages live at `app/attempt/[attemptId]/section/[sect
 - **TCF Canada — Expression Écrite**: 3 tasks, 60 min total (short message ~10min / narrative ~20min / synthesis+opinion ~30min)
 - **TEF Canada — Expression Écrite**: 2 tasks, 60 min total (short message ~20min / argumentative essay ~40min)
 - **Compréhension Orale (TEF + TCF)**: 6 `listening_mcq` tasks, one `MCQQuestion` (2+ speaker dialogue, multiple choice) drawn per task, auto-scored (no AI call) via `method: "mcq_auto"`, correct-count banded to NCLC through `CLBConversionTable`.
-- **Compréhension Écrite (TEF + TCF)**: 6 `reading_mcq` tasks, one `MCQQuestion` (original French passage, multiple choice) drawn per task, auto-scored the same way as listening. Both exams run sections in official order: listening → reading → writing — see `ExamDefinition.sections`.
+- **Compréhension Écrite (TEF + TCF)**: 6 `reading_mcq` tasks, one `MCQQuestion` (original French passage, multiple choice) drawn per task, auto-scored the same way as listening.
+- **Expression Orale — TCF Canada**: 3 tasks (entretien dirigé 2 min / interaction 2 min prep + 3 min 30 / point de vue 4 min 30).
+- **Expression Orale — TEF Canada**: Section A obtenir des informations (5 min) and Section B convaincre un ami (1 min prep + speaking, 10 min total).
+- Both exams run sections in official order: listening → reading → writing → speaking — see `ExamDefinition.sections`.
 
-The simulation engine must be **configurable per `TaskTemplate`**, never hardcoded to a fixed number of tasks. TEF and TCF share ~80% of the logic (timer, no-backtrack navigation); task-type-specific rendering (writing editor+word counter vs. listening audio+choices vs. reading passage+choices) lives in separate view components (`src/components/WritingTaskView.tsx`, `src/components/ListeningTaskView.tsx`, `src/components/ReadingTaskView.tsx`) behind a shared chrome — the difference otherwise lives entirely in the JSON config.
+The simulation engine must be **configurable per `TaskTemplate`**, never hardcoded to a fixed number of tasks. TEF and TCF share ~80% of the logic (timer, no-backtrack navigation); task-type-specific rendering (writing editor+word counter vs. listening audio+choices vs. reading passage+choices vs. speaking recorder+transcript) lives in separate view components (`src/components/WritingTaskView.tsx`, `src/components/ListeningTaskView.tsx`, `src/components/ReadingTaskView.tsx`, `src/components/SpeakingTaskView.tsx`) behind a shared chrome — the difference otherwise lives entirely in the JSON config.
 
 ## MVP scope (Phase 1)
 
@@ -62,17 +65,24 @@ Build **only** the writing section, for both exams, with:
 
 - [x] `listening_mcq` task type + `MCQQuestion`/`DialogueTurn` content types
 - [x] Original `comprehension_orale` content (6 questions each, TEF + TCF), audio generated on demand via OmniVoice Q8, never committed
-- [x] Combined multi-section exam attempt (listening → reading → writing, back-to-back, matching real exam order)
+- [x] Combined multi-section exam attempt (listening → reading → writing → speaking, back-to-back, matching real exam order)
 - [x] Auto-scored MCQ submissions, per-section + overall NCLC estimates
 - [x] Reading comprehension (`comprehension_ecrite`) — same MCQ engine, original text passages, no audio
 
-**Out of scope for now** (future phase): speaking (audio recording + transcription + scoring), full user accounts, progress history.
+## Phase 3 scope (speaking expression)
+
+- [x] `expression_orale` content for TCF (3 tasks) and TEF (Sections A and B), original French prompts
+- [x] Browser recording (`MediaRecorder`), speech-to-text when available, transcript fallback
+- [x] AI speaking scores: Gemini multimodal audio when available, transcript fallback otherwise
+- [x] Unified 4-section results (Listening, Reading, Writing, Speaking) plus overall NCLC/CLB
+
+**Out of scope for now**: full user accounts, progress history.
 
 ## Roadmap
 
 1. **Phase 1**: writing expression, TEF + TCF, AI-assisted scoring — done
 2. **Phase 2**: listening and reading comprehension shipped
-3. **Phase 3** (current): speaking expression (audio recording + transcription + scoring) — save for last, it's the most complex
+3. **Phase 3**: speaking expression shipped — all 4 exam sections are now in the simulator
 
 ## Conventions
 

@@ -1,6 +1,6 @@
 # Content License
 
-All content under `/content` (writing prompts, multiple-choice questions, stimulus texts) is licensed under **Creative Commons Attribution-ShareAlike 4.0 (CC-BY-SA 4.0)**.
+All content under `/content` (writing and speaking prompts, multiple-choice questions, stimulus texts) is licensed under **Creative Commons Attribution-ShareAlike 4.0 (CC-BY-SA 4.0)**.
 
 This is separate from the source code license (MIT, see `LICENSE`), because:
 

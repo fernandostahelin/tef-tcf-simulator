@@ -1,6 +1,6 @@
 // Shared "did this section just finish, and if so what's next" logic — used by
-// both the writing (ai_estimate) and MCQ (mcq_auto) submission endpoints so the
-// two scoring methods stay in sync on how sections/attempts advance and aggregate.
+// writing, speaking (ai_estimate) and MCQ (mcq_auto) submission endpoints so the
+// scoring methods stay in sync on how sections/attempts advance and aggregate.
 
 import { prisma } from "./prisma";
 import {

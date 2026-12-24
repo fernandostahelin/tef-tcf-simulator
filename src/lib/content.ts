@@ -27,6 +27,14 @@ import tcfCeSectionJson from "../../content/tcf/comprehension_ecrite/section.jso
 import tcfCeTaskTemplatesJson from "../../content/tcf/comprehension_ecrite/task-templates.json";
 import tcfCeQuestionsJson from "../../content/tcf/comprehension_ecrite/questions.json";
 
+import tefEoSectionJson from "../../content/tef/expression_orale/section.json";
+import tefEoTaskTemplatesJson from "../../content/tef/expression_orale/task-templates.json";
+import tefEoPromptsJson from "../../content/tef/expression_orale/prompts.json";
+
+import tcfEoSectionJson from "../../content/tcf/expression_orale/section.json";
+import tcfEoTaskTemplatesJson from "../../content/tcf/expression_orale/task-templates.json";
+import tcfEoPromptsJson from "../../content/tcf/expression_orale/prompts.json";
+
 import clbConversionTableJson from "../../content/clb-conversion-table.json";
 
 import {
@@ -53,6 +61,8 @@ const examSections: Record<string, ExamSection> = {
   "tcf-comprehension-orale": tcfCoSectionJson as ExamSection,
   "tef-comprehension-ecrite": tefCeSectionJson as ExamSection,
   "tcf-comprehension-ecrite": tcfCeSectionJson as ExamSection,
+  "tef-expression-orale": tefEoSectionJson as ExamSection,
+  "tcf-expression-orale": tcfEoSectionJson as ExamSection,
 };
 
 const taskTemplatesBySection: Record<string, TaskTemplate[]> = {
@@ -62,6 +72,8 @@ const taskTemplatesBySection: Record<string, TaskTemplate[]> = {
   "tcf-comprehension-orale": tcfCoTaskTemplatesJson as TaskTemplate[],
   "tef-comprehension-ecrite": tefCeTaskTemplatesJson as TaskTemplate[],
   "tcf-comprehension-ecrite": tcfCeTaskTemplatesJson as TaskTemplate[],
+  "tef-expression-orale": tefEoTaskTemplatesJson as TaskTemplate[],
+  "tcf-expression-orale": tcfEoTaskTemplatesJson as TaskTemplate[],
 };
 
 const allTaskTemplates: TaskTemplate[] = [
@@ -71,11 +83,15 @@ const allTaskTemplates: TaskTemplate[] = [
   ...(tcfCoTaskTemplatesJson as TaskTemplate[]),
   ...(tefCeTaskTemplatesJson as TaskTemplate[]),
   ...(tcfCeTaskTemplatesJson as TaskTemplate[]),
+  ...(tefEoTaskTemplatesJson as TaskTemplate[]),
+  ...(tcfEoTaskTemplatesJson as TaskTemplate[]),
 ];
 
 const allPrompts: PromptItem[] = [
   ...(tefPromptsJson as PromptItem[]),
   ...(tcfPromptsJson as PromptItem[]),
+  ...(tefEoPromptsJson as PromptItem[]),
+  ...(tcfEoPromptsJson as PromptItem[]),
 ];
 
 const allMcqQuestions: MCQQuestion[] = [

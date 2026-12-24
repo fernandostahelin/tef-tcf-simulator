@@ -1,0 +1,12 @@
+{
+  "id": "tef-expression-orale",
+  "examId": "tef-canada",
+  "type": "expression_orale",
+  "durationMin": 15,
+  "taskTemplateIds": ["tef-eo-task-a", "tef-eo-task-b"],
+  "allowBacktrack": false,
+  "toolsAllowed": {
+    "dictionary": false,
+    "spellcheck": false
+  }
+}
