@@ -38,15 +38,18 @@ export function getScoringProvider(): ScoringProvider {
   return provider;
 }
 
-export async function scoreWritingTask(params: {
-  taskTemplate: TaskTemplate;
-  promptItem: PromptItem;
-  textResponse: string;
-  wordCount: number;
-  wordCountMet: boolean;
-}): Promise<ScoringOutput> {
+export async function scoreWritingTask(
+  params: {
+    taskTemplate: TaskTemplate;
+    promptItem: PromptItem;
+    textResponse: string;
+    wordCount: number;
+    wordCountMet: boolean;
+  },
+  provider: ScoringProvider = getScoringProvider(),
+): Promise<ScoringOutput> {
   const { system, userContent } = buildScoringPrompt(params);
-  const rawText = await getScoringProvider().score(system, userContent);
+  const rawText = await provider.score(system, userContent);
   const parsed = JSON.parse(extractJsonObject(rawText)) as ScoringOutput;
 
   return {

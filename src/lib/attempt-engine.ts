@@ -10,7 +10,7 @@ import {
   getNextSection,
   getTaskTemplatesForSection,
 } from "./content";
-import type { TaskTemplate } from "./content-types";
+import { isMcqSectionType, type TaskTemplate } from "./content-types";
 
 export interface NextSectionInfo {
   sectionId: string;
@@ -44,7 +44,7 @@ export async function finishTaskAndAdvance(sectionAttemptId: string): Promise<Ad
   const exam = getExamDefinition(examAttempt.examId);
 
   let sectionEstimatedNclc: number | undefined;
-  if (section?.type === "comprehension_orale") {
+  if (section && isMcqSectionType(section.type)) {
     const correctCount = scoredSubmissions.filter((s) => s.scoringResult?.isCorrect).length;
     sectionEstimatedNclc = exam
       ? estimateNclcFromRawScore(exam.examType, section.type, correctCount)

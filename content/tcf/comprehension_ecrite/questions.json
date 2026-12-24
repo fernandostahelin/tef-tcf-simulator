@@ -1,0 +1,206 @@
+[
+  {
+    "id": "tcf-ce-q1a",
+    "taskTemplateId": "tcf-ce-task-1",
+    "cecrLevel": "A1",
+    "stimulusType": "text",
+    "stimulusContent": "BIBLIOTHÈQUE DU PARC\n\nHoraires d'été (juillet et août) :\nLundi au vendredi : 10 h – 18 h\nSamedi : 10 h – 16 h\nDimanche : fermé\n\nLe prêt de livres reste gratuit pour tous les résidents.",
+    "questionText": "Quand la bibliothèque est-elle fermée ?",
+    "choices": [
+      { "id": "a", "text": "Le samedi" },
+      { "id": "b", "text": "Le dimanche" },
+      { "id": "c", "text": "Le lundi" },
+      { "id": "d", "text": "Tous les soirs à 16 h" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q1b",
+    "taskTemplateId": "tcf-ce-task-1",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "PISCINE MUNICIPALE — AVIS\n\nLa piscine sera fermée mercredi 12 mars toute la journée pour l'entretien annuel des bassins.\nLes cours de natation reprendront jeudi à 9 h.\nMerci de votre compréhension.",
+    "questionText": "Pourquoi la piscine ferme-t-elle mercredi ?",
+    "choices": [
+      { "id": "a", "text": "Parce qu'il n'y a pas de maître-nageur" },
+      { "id": "b", "text": "Pour un jour férié" },
+      { "id": "c", "text": "Pour l'entretien des bassins" },
+      { "id": "d", "text": "Parce que les cours sont annulés toute la semaine" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q2a",
+    "taskTemplateId": "tcf-ce-task-2",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "De : Camille Roy\nÀ : équipe accueil\nObjet : changement d'horaire\n\nBonjour à tous,\n\nLa réunion de vendredi est déplacée à lundi 9 h 30, salle 204. Merci d'apporter le planning des visites de la semaine prochaine.\n\nCamille",
+    "questionText": "Que doivent apporter les membres de l'équipe ?",
+    "choices": [
+      { "id": "a", "text": "Le planning des visites" },
+      { "id": "b", "text": "Un ordinateur portable" },
+      { "id": "c", "text": "Les clés de la salle 204" },
+      { "id": "d", "text": "Le compte rendu de vendredi" }
+    ],
+    "correctChoiceId": "a",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q2b",
+    "taskTemplateId": "tcf-ce-task-2",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "Bonjour Léa,\n\nLe colis pour l'appartement 12 est arrivé ce matin. Je l'ai laissé chez le concierge, car je pars travailler jusqu'à 19 h. Tu peux le récupérer jusqu'à 20 h 30, ensuite la loge ferme.\n\nÀ bientôt,\nMarc (3e étage)",
+    "questionText": "Où Léa doit-elle aller chercher le colis ?",
+    "choices": [
+      { "id": "a", "text": "Chez Marc, au 3e étage" },
+      { "id": "b", "text": "À la poste du quartier" },
+      { "id": "c", "text": "Chez le concierge" },
+      { "id": "d", "text": "Devant la porte de l'appartement 12" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q3a",
+    "taskTemplateId": "tcf-ce-task-3",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "NOTE AU PERSONNEL — CAFÉTÉRIA\n\nÀ partir du 1er avril, les plateaux doivent être déposés sur le chariot près de la sortie, et non sur les tables.\nLes employés qui déjeunent entre 12 h et 13 h sont priés de libérer leur place dès la fin du repas, car l'affluence est forte à cette heure.\nMerci de votre coopération.",
+    "questionText": "Que doivent faire les employés après le repas ?",
+    "choices": [
+      { "id": "a", "text": "Laisser le plateau sur la table" },
+      { "id": "b", "text": "Déposer le plateau sur le chariot près de la sortie" },
+      { "id": "c", "text": "Laver leur plateau eux-mêmes" },
+      { "id": "d", "text": "Rester à table jusqu'à 13 h 30" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q3b",
+    "taskTemplateId": "tcf-ce-task-3",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "CONSIGNE DE SÉCURITÉ — ENTREPÔT NORD\n\nLe port du gilet fluorescent est obligatoire dès l'entrée dans la zone de chargement. Les visiteurs doivent être accompagnés d'un employé en tout temps.\nEn cas d'alarme, dirigez-vous vers le point de rassemblement situé derrière le bâtiment B. N'utilisez pas les ascenseurs.\nLe non-respect de ces règles peut entraîner l'interdiction d'accès au site.",
+    "questionText": "Que doivent faire les personnes présentes si l'alarme retentit ?",
+    "choices": [
+      { "id": "a", "text": "Prendre l'ascenseur le plus proche" },
+      { "id": "b", "text": "Rester dans la zone de chargement" },
+      { "id": "c", "text": "Aller au point de rassemblement derrière le bâtiment B" },
+      { "id": "d", "text": "Attendre un visiteur pour sortir" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q4a",
+    "taskTemplateId": "tcf-ce-task-4",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "AVIS AUX RÉSIDENTS — RUE DES ÉRABLES\n\nDes travaux de réfection de la chaussée auront lieu du 8 au 19 avril, de 7 h à 17 h. Le stationnement sera interdit des deux côtés de la rue pendant cette période.\nUn accès piéton sera maintenu, mais les livraisons devront se faire par la ruelle arrière.\nLa ville s'excuse pour la gêne occasionnée et invite les résidents à déplacer leurs véhicules la veille au soir.",
+    "questionText": "Quel est le but principal de cet avis ?",
+    "choices": [
+      { "id": "a", "text": "Annoncer une fête de quartier" },
+      { "id": "b", "text": "Informer les résidents des contraintes liées aux travaux" },
+      { "id": "c", "text": "Proposer un nouveau service de livraison" },
+      { "id": "d", "text": "Demander aux résidents de repeindre leur façade" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q4b",
+    "taskTemplateId": "tcf-ce-task-4",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "ASSOCIATION DU QUARTIER BELLEVUE\n\nVous êtes invités à l'assemblée annuelle, jeudi 16 mai à 19 h, au centre communautaire.\nNous ferons le bilan des projets de l'année (jardin partagé, entraide scolaire) et voterons le budget 2027.\nLes personnes qui souhaitent proposer une nouvelle activité doivent envoyer un court descriptif avant le 10 mai. Sans cette étape, le sujet ne pourra pas être ajouté à l'ordre du jour.\nVotre présence compte : les décisions prises ce soir-là engageront l'association pour toute l'année.",
+    "questionText": "Que doit faire une personne qui veut proposer une nouvelle activité ?",
+    "choices": [
+      { "id": "a", "text": "Venir sans prévenir le soir de l'assemblée" },
+      { "id": "b", "text": "Envoyer un descriptif avant le 10 mai" },
+      { "id": "c", "text": "Payer une cotisation supplémentaire" },
+      { "id": "d", "text": "Organiser seule le vote du budget" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q5a",
+    "taskTemplateId": "tcf-ce-task-5",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "Depuis septembre, la ligne d'autobus 42 circule toutes les douze minutes aux heures de pointe, contre vingt minutes auparavant. La ville présente ce changement comme une réponse aux plaintes des usagers, nombreux à arriver en retard au travail.\nLes premiers chiffres sont encourageants : le taux de ponctualité a progressé, et plusieurs commerçants du centre-ville disent voir davantage de clients en semaine.\nPourtant, certains habitants des rues secondaires restent sceptiques. Pour eux, le gain de fréquence sur la 42 s'est fait au détriment d'une petite ligne de quartier, désormais limitée aux heures scolaires. « On a amélioré le trajet des gens déjà bien desservis », résume une résidente, « mais ceux qui n'habitent pas près de l'artère principale doivent encore marcher longtemps. »",
+    "questionText": "Que laisse entendre la critique de la résidente ?",
+    "choices": [
+      { "id": "a", "text": "La ligne 42 ne circule plus du tout" },
+      { "id": "b", "text": "L'amélioration a surtout profité aux usagers déjà bien desservis" },
+      { "id": "c", "text": "Les commerçants refusent les clients en autobus" },
+      { "id": "d", "text": "La ville a augmenté le prix des billets" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q5b",
+    "taskTemplateId": "tcf-ce-task-5",
+    "cecrLevel": "C1",
+    "stimulusType": "text",
+    "stimulusContent": "Le marché fermier du samedi a failli disparaître il y a trois ans, faute de producteurs prêts à faire le déplacement. La municipalité a alors réduit le droit de place et offert un local chauffé pour l'hiver. Aujourd'hui, une vingtaine d'étals occupent la place centrale, et la clientèle vient parfois de communes voisines.\nCe succès a toutefois un revers. Plusieurs vendeurs historiques estiment que l'arrivée de stands plus « tendance » — café de spécialité, pâtisseries haut de gamme — éloigne le marché de sa vocation première : écouler des produits locaux à prix accessibles. D'autres, au contraire, y voient la condition même de sa survie, car ces stands attirent un public qui, ensuite, achète aussi des légumes.\nLa mairie refuse pour l'instant de trancher. Elle se contente de rappeler que chaque exposant doit encore justifier l'origine locale d'au moins la moitié de ce qu'il vend.",
+    "questionText": "Que peut-on déduire de la position actuelle de la mairie ?",
+    "choices": [
+      { "id": "a", "text": "Elle a déjà interdit les stands de café et de pâtisserie" },
+      { "id": "b", "text": "Elle maintient une règle d'origine locale sans choisir entre les deux visions du marché" },
+      { "id": "c", "text": "Elle veut fermer le marché l'hiver" },
+      { "id": "d", "text": "Elle oblige tous les exposants à vendre uniquement des légumes" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q6a",
+    "taskTemplateId": "tcf-ce-task-6",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "On présente souvent le télétravail comme une liberté nouvelle : plus de trajet, plus de souplesse, plus de temps pour soi. Cette image n'est pas fausse, mais elle reste incomplète.\nDans beaucoup d'équipes, la journée à distance s'allonge sans bruit. Les messages arrivent plus tôt, les réunions s'enchaînent, et la frontière entre le salon et le bureau devient floue. Ceux qui habitent un petit logement, ou qui doivent s'occuper d'enfants, n'ont pas toujours les mêmes conditions pour « profiter » de cette liberté.\nFaut-il pour autant revenir au tout-présentiel ? Non. Le télétravail a réellement réduit la fatigue de nombreux salariés et ouvert des emplois à des personnes qui ne pouvaient pas déménager. Le vrai enjeu n'est donc pas de choisir un camp, mais de fixer des règles claires : des plages sans réunion, un droit réel à ne pas répondre le soir, et une attention particulière à ceux pour qui la maison n'est pas un bureau confortable.",
+    "questionText": "Quelle est l'idée principale de ce texte ?",
+    "choices": [
+      { "id": "a", "text": "Le télétravail doit être entièrement supprimé" },
+      { "id": "b", "text": "Le télétravail n'apporte aucun avantage aux salariés" },
+      { "id": "c", "text": "Le télétravail est utile, à condition d'encadrer ses effets inégaux" },
+      { "id": "d", "text": "Seuls les parents devraient pouvoir télétravailler" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tcf-ce-q6b",
+    "taskTemplateId": "tcf-ce-task-6",
+    "cecrLevel": "C1",
+    "stimulusType": "text",
+    "stimulusContent": "Le bénévolat est volontiers célébré comme la preuve qu'une société peut encore s'entraider sans tout attendre de l'État. Cette lecture a quelque chose de juste : sans les associations, bien des services de proximité — aide aux devoirs, distribution alimentaire, visites aux aînés — s'effondreraient.\nElle devient pourtant trompeuse lorsqu'elle sert à justifier le retrait des institutions. Compter sur la bonne volonté des citoyens pour compenser la fermeture d'un service public, c'est transformer un engagement choisi en obligation morale, souvent portée par les mêmes personnes, déjà très sollicitées.\nReconnaître la valeur du bénévolat n'oblige donc pas à en faire un substitut. Une politique lucide soutient les associations, sans leur demander de réparer seules ce que la collectivité a cessé de financer. Autrement dit, l'entraide citoyenne complète l'action publique ; elle ne devrait pas en devenir le cache-misère.",
+    "questionText": "Quelle position l'auteur défend-il ?",
+    "choices": [
+      { "id": "a", "text": "Le bénévolat devrait remplacer entièrement les services publics" },
+      { "id": "b", "text": "Les associations sont inutiles si l'État fonctionne bien" },
+      { "id": "c", "text": "Le bénévolat est précieux, mais il ne doit pas servir à masquer le retrait de l'action publique" },
+      { "id": "d", "text": "Seules les institutions devraient s'occuper de l'aide aux aînés" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  }
+]

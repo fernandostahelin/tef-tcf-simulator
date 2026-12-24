@@ -38,7 +38,8 @@ export type TaskType =
   | "narrative"
   | "argumentative_synthesis"
   | "argumentative_essay"
-  | "listening_mcq";
+  | "listening_mcq"
+  | "reading_mcq";
 
 export type Register = "tu" | "vous" | "either";
 
@@ -121,3 +122,11 @@ export type CecrLevel = (typeof CECR_LEVELS)[number];
 
 export const OFFICIAL_DISCLAIMER =
   "Estimation non officielle. Ne remplace pas l'évaluation officielle de l'examen.";
+
+export function isMcqSectionType(type: SectionType | undefined): boolean {
+  return type === "comprehension_orale" || type === "comprehension_ecrite";
+}
+
+export function isMcqTaskType(type: TaskType | undefined): boolean {
+  return type === "listening_mcq" || type === "reading_mcq";
+}

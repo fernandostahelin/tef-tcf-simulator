@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getExamDefinition, getExamSection, getMcqQuestion, getTaskTemplate } from "@/lib/content";
-import { OFFICIAL_DISCLAIMER } from "@/lib/content-types";
+import { isMcqSectionType, OFFICIAL_DISCLAIMER } from "@/lib/content-types";
 import { toSpeechTurns } from "@/lib/listening-public";
 
 export async function GET(
@@ -35,7 +35,7 @@ export async function GET(
     const section = getExamSection(sectionAttempt.sectionId);
 
     const submissions = sectionAttempt.taskSubmissions.map((s) => {
-      if (section?.type === "comprehension_orale") {
+      if (isMcqSectionType(section?.type)) {
         const question = s.mcqQuestionId ? getMcqQuestion(s.mcqQuestionId) : undefined;
         return {
           id: s.id,
@@ -45,6 +45,7 @@ export async function GET(
           choices: question?.choices,
           correctChoiceId: question?.correctChoiceId,
           selectedChoiceId: s.selectedChoiceId,
+          stimulusType: question?.stimulusType,
           stimulusContent: question?.stimulusContent,
           speechTurns: toSpeechTurns(question?.dialogueScript),
           isCorrect: s.scoringResult?.isCorrect ?? null,

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "tef-ce-task-1",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 1,
+    "type": "reading_mcq",
+    "durationMin": 2,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["A1", "A2"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension globale", "identification d'une information simple"]
+  },
+  {
+    "id": "tef-ce-task-2",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 2,
+    "type": "reading_mcq",
+    "durationMin": 2,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["A1", "B1"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension globale", "identification d'informations factuelles"]
+  },
+  {
+    "id": "tef-ce-task-3",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 3,
+    "type": "reading_mcq",
+    "durationMin": 3,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["A2", "B1"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension détaillée", "repérage d'une consigne ou d'une condition"]
+  },
+  {
+    "id": "tef-ce-task-4",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 4,
+    "type": "reading_mcq",
+    "durationMin": 3,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["B1", "B2"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension détaillée", "identification de l'intention de l'auteur"]
+  },
+  {
+    "id": "tef-ce-task-5",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 5,
+    "type": "reading_mcq",
+    "durationMin": 4,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["B1", "C1"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension détaillée", "inférence implicite"]
+  },
+  {
+    "id": "tef-ce-task-6",
+    "sectionId": "tef-comprehension-ecrite",
+    "order": 6,
+    "type": "reading_mcq",
+    "durationMin": 4,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "either",
+    "cecrLevelRange": ["B2", "C1"],
+    "instructionsTemplate": "Lisez le document puis répondez à la question en choisissant la bonne réponse parmi les propositions.",
+    "evaluationCriteria": ["compréhension fine", "identification de l'idée principale ou d'un point de vue nuancé"]
+  }
+]

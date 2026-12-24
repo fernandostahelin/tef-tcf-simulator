@@ -14,8 +14,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![AI-assisted scoring](https://img.shields.io/badge/AI--assisted-scoring-6366F1)](#choosing-an-ai-provider)
 
-Timed, no-backtrack practice for listening comprehension and the writing
-section · auto-scored MCQ + AI-assisted NCLC/CLB scoring · original content
+Timed, no-backtrack practice for listening, reading, and writing ·
+auto-scored MCQ + AI-assisted NCLC/CLB scoring · original content
 only, never real exam questions
 
 [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Listening Audio](#listening-comprehension-audio) · [Choosing an AI Provider](#choosing-an-ai-provider) · [Run on a Mac with LM Studio](#run-on-a-mac-with-lm-studio) · [Contributing](#contributing)
@@ -34,7 +34,8 @@ structure of the real exams as closely as possible, and estimating a level
 (NCLC/CLB) via AI-assisted scoring.
 
 **Status:** under development — Phase 1 (writing expression) shipped, Phase 2
-(listening comprehension) shipped, reading comprehension still pending.
+(listening and reading comprehension) shipped. Speaking expression is the
+remaining Stage 3 work.
 
 ## Quick Start
 
@@ -64,8 +65,8 @@ npm run dev
 ```
 
 Open **http://localhost:3000**, pick an exam and target level, and complete
-the simulation — listening comprehension first, then the writing section,
-back-to-back, same order as the real exam. First time through, you'll be
+the simulation — listening comprehension, then reading comprehension, then
+the writing section, back-to-back, same order as the real exam. First time through, you'll be
 offered a short walkthrough explaining how the simulation works — it's
 optional and only ever shown once per browser.
 
@@ -88,10 +89,15 @@ nothing else to clean up (SQLite is a local file, no background services).
 - **Listening comprehension** comes first: 6 short French dialogues (each
   with distinct synthesized voices per speaker), one multiple-choice
   question each, scored automatically.
-- **Writing expression** comes next: an AI model scores your text based on
+- **Reading comprehension** comes next: 6 original French passages
+  (announcements, emails, workplace and community notices, articles, and
+  editorials), one multiple-choice question each, with per-task timing and
+  automatic scoring.
+- **Writing expression** comes last: an AI model scores your text based on
   the real evaluation criteria (linguistic, pragmatic, sociolinguistic) and
   estimates your NCLC/CLB level.
-- Results show a score per section plus a combined overall estimate.
+- Results show a score per section (listening, reading, writing) plus a
+  combined overall estimate.
 - **The score is an educational estimate, not an official evaluation.**
 
 ## Listening comprehension audio

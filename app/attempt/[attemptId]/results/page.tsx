@@ -39,6 +39,7 @@ interface McqSubmission {
   choices?: McqChoice[];
   correctChoiceId?: string;
   selectedChoiceId: string | null;
+  stimulusType?: "text" | "audio";
   stimulusContent?: string;
   speechTurns?: { speaker: string; voice: string; text: string }[];
   isCorrect: boolean | null;
@@ -68,6 +69,7 @@ interface AttemptResults {
 
 const SECTION_LABELS: Record<string, string> = {
   comprehension_orale: "Compréhension orale",
+  comprehension_ecrite: "Compréhension écrite",
   expression_ecrite: "Expression écrite",
 };
 
@@ -128,12 +130,17 @@ export default function ResultsPage() {
                       {s.isCorrect ? "Correct" : "Incorrect"}
                     </span>
                   </div>
-                  {s.stimulusContent && (
+                  {s.stimulusType === "audio" && s.stimulusContent && (
                     <ExamAudio
                       src={s.stimulusContent}
                       speechTurns={s.speechTurns}
                       className="mt-3 w-full"
                     />
+                  )}
+                  {s.stimulusType === "text" && s.stimulusContent && (
+                    <div className="mt-3 whitespace-pre-wrap rounded-md bg-slate-50 p-3 text-sm leading-6 text-slate-700">
+                      {s.stimulusContent}
+                    </div>
                   )}
                   <p className="mt-3 text-sm text-slate-700">{s.questionText}</p>
                   <ul className="mt-2 space-y-1 text-sm">

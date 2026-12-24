@@ -80,7 +80,9 @@ type TaskType =
   | "message"                  // typical task 1: short message
   | "narrative"                // recount/blog post
   | "argumentative_synthesis"  // synthesis of 2 documents + opinion
-  | "argumentative_essay";     // argumentative essay (TEF task 2)
+  | "argumentative_essay"      // argumentative essay (TEF task 2)
+  | "listening_mcq"            // listening comprehension, multiple choice
+  | "reading_mcq";             // reading comprehension, multiple choice
 
 type Register = "tu" | "vous" | "either";
 

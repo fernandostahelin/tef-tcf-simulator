@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className="min-h-screen antialiased">
-        <div className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-8">
+        <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-8">
           <header className="mb-8">
             <p className="text-xs font-medium uppercase tracking-wide text-amber-700">
               Projet indépendant — aucune affiliation officielle avec le CCIP, France
