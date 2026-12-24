@@ -279,7 +279,11 @@ async function start(args) {
   });
   if (!selected) {
     console.error(
-      'No LM Studio model is available. Run `lms get <model>`, then `npm run lmstudio -- --model "<model>"`.',
+      [
+        'No LM Studio model is available. Run `lms get <model>`, then `npm run lmstudio -- --model "<model>"`.',
+        "Recommended: Qwen2.5-7B-Instruct or Llama-3.1-8B-Instruct (Q4, about 4-5 GB download, 8 GB RAM minimum).",
+        "Tiny models under 3B produce unreliable NCLC/CLB scores.",
+      ].join("\n"),
     );
     stopChildren("SIGTERM");
     process.exit(1);
@@ -298,6 +302,9 @@ async function start(args) {
   const scoringModel = matchApiModel(selected, apiIds);
   const appUrl = `http://127.0.0.1:${args.port}`;
   console.log(`Scoring model: ${scoringModel}`);
+  console.log(
+    "Use a French-capable 7B-8B instruct model (Qwen2.5-7B-Instruct or Llama-3.1-8B-Instruct). Models under 3B score unreliably.",
+  );
   console.log(`Simulator: ${appUrl}`);
 
   const dev = track(

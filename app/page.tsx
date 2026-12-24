@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CECR_LEVELS } from "@/lib/content-types";
 import {
@@ -33,7 +33,19 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showWalkthrough, setShowWalkthrough] = useState(false);
+  const [scoringHint, setScoringHint] = useState<string | null>(null);
   const selectedExam = EXAMS.find((exam) => exam.id === examId) ?? EXAMS[0];
+
+  useEffect(() => {
+    fetch("/api/status")
+      .then(async (res) => (res.ok ? res.json() : null))
+      .then((status: { ready?: boolean; message?: string | null } | null) => {
+        if (status && status.ready === false && status.message) {
+          setScoringHint(status.message);
+        }
+      })
+      .catch(() => undefined);
+  }, []);
 
   function handleStartClick() {
     if (hasSeenWalkthrough()) {
@@ -145,6 +157,16 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+
+      {scoringHint && (
+        <p
+          role="status"
+          className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+        >
+          {scoringHint} La compréhension orale reste utilisable ; la correction de
+          l&rsquo;écrit attend cette configuration.
+        </p>
+      )}
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 

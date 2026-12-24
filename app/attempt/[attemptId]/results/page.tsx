@@ -40,6 +40,7 @@ interface McqSubmission {
   correctChoiceId?: string;
   selectedChoiceId: string | null;
   stimulusContent?: string;
+  speechTurns?: { speaker: string; voice: string; text: string }[];
   isCorrect: boolean | null;
 }
 
@@ -128,7 +129,11 @@ export default function ResultsPage() {
                     </span>
                   </div>
                   {s.stimulusContent && (
-                    <ExamAudio src={s.stimulusContent} className="mt-3 w-full" />
+                    <ExamAudio
+                      src={s.stimulusContent}
+                      speechTurns={s.speechTurns}
+                      className="mt-3 w-full"
+                    />
                   )}
                   <p className="mt-3 text-sm text-slate-700">{s.questionText}</p>
                   <ul className="mt-2 space-y-1 text-sm">

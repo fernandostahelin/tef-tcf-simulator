@@ -5,15 +5,18 @@
   "description": "Unofficial TEF/TCF Canada exam simulator (Phase 1: writing expression, AI-assisted scoring)",
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/ensure-ready.mjs",
+    "setup": "node scripts/setup.mjs",
     "lmstudio": "node scripts/lmstudio-cli.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "tsx --test src/lib/ai/*.test.ts && node --test scripts/lmstudio-cli-lib.test.mjs",
+    "test": "tsx --test src/lib/ai/*.test.ts src/lib/*.test.ts && node --test scripts/*.test.mjs",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "generate:audio": "python3 scripts/generate_audio.py"
+    "generate:audio": "python3 scripts/generate_audio.py",
+    "generate:audio:omnivoice": "python3 scripts/generate_audio.py --backend omnivoice"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.111.0",

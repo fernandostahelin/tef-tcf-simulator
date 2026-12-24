@@ -96,7 +96,11 @@ export const ListeningTaskView = forwardRef<TaskViewHandle, ListeningTaskViewPro
       <>
         <div className="rounded-lg border border-slate-200 bg-white p-4 space-y-3">
           <p className="text-xs text-slate-500">{taskTemplate.instructionsTemplate}</p>
-          <ExamAudio src={question.stimulusContent} className="w-full" />
+          <ExamAudio
+            src={question.stimulusContent}
+            speechTurns={question.speechTurns}
+            className="w-full"
+          />
           <h2 className="font-medium text-slate-900">{question.questionText}</h2>
         </div>
 

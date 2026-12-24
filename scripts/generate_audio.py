@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Generates listening-comprehension audio with OmniVoice Q8.
+"""Generates listening-comprehension audio.
 
-Reads each MCQQuestion's dialogueScript and synthesizes it with
-omnivoice.cpp (https://github.com/ServeurpersoCom/omnivoice.cpp), one
-designed voice per speaker, concatenated with a short silence between
-turns. The Q8 weights are CC-BY-NC and are never committed. Output WAVs
-are gitignored under public/audio/.
+Reads each MCQQuestion's dialogueScript and synthesizes it, one voice per
+speaker. Output files are gitignored under public/audio/.
 
-The weights live in LM Studio's model folder after:
+The default backend is auto:
+- OmniVoice Q8 when omnivoice-tts and the GGUF weights are already installed
+- otherwise edge-tts, a simple French neural TTS that needs network access
+  and `pip install edge-tts` (no C++ toolchain)
 
+The app also plays the dialogue with the browser's French voice when no
+audio file is present, so a fresh install is never stuck on a broken player.
+
+OmniVoice weights:
     lms import omnivoice-base-Q8_0.gguf --user-repo Serveurperso/OmniVoice-GGUF --copy -y
     lms import omnivoice-tokenizer-Q8_0.gguf --user-repo Serveurperso/OmniVoice-GGUF --copy -y
 
-LM Studio stores those files. It does not synthesize speech. This script
-calls the omnivoice-tts binary (OMNIVOICE_BIN, or ~/.local/share/omnivoice).
-
 Usage:
     python3 scripts/generate_audio.py [--exam tef|tcf|all] [--force]
+    python3 scripts/generate_audio.py --backend edge|omnivoice|auto
 """
 
 import argparse
+import asyncio
 import os
+import shutil
 import subprocess
+import sys
 import tempfile
 import wave
 from pathlib import Path
@@ -58,6 +63,15 @@ VOICE_SEED = {
     "marius": 44,
     "javert": 55,
     "george": 66,
+}
+EDGE_VOICES = {
+    "estelle": "fr-FR-DeniseNeural",
+    "cosette": "fr-FR-EloiseNeural",
+    "jean": "fr-FR-HenriNeural",
+    "charles": "fr-CA-AntoineNeural",
+    "marius": "fr-FR-HenriNeural",
+    "javert": "fr-FR-HenriNeural",
+    "george": "fr-CA-AntoineNeural",
 }
 
 
@@ -222,28 +236,93 @@ def write_dialogue(turn_paths: list[Path], out_path: Path) -> None:
         handle.writeframes(b"".join(pieces))
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exam", choices=["tef", "tcf", "all"], default="all")
-    parser.add_argument("--force", action="store_true", help="Regenerate even if the audio file already exists")
-    args = parser.parse_args()
+def sibling_mp3(wav_path: Path) -> Path:
+    return wav_path.with_suffix(".mp3")
 
-    exams = ["tef", "tcf"] if args.exam == "all" else [args.exam]
-    pending = []
-    for exam in exams:
-        for question in load_questions(exam):
-            if question.get("stimulusType") != "audio" or not question.get("dialogueScript"):
-                continue
-            out_path = PUBLIC_ROOT / question["stimulusContent"].lstrip("/")
-            if out_path.exists() and not args.force:
-                print(f"skip (exists): {question['id']}")
-                continue
-            pending.append((question, out_path))
 
-    if not pending:
-        print("Nothing to generate.")
+def audio_exists(wav_path: Path) -> bool:
+    return wav_path.exists() or sibling_mp3(wav_path).exists()
+
+
+def omnivoice_available() -> bool:
+    try:
+        resolve_runtime()
+        return True
+    except SystemExit:
+        return False
+
+
+def edge_tts_available() -> bool:
+    try:
+        import edge_tts  # noqa: F401
+
+        return True
+    except ImportError:
+        return False
+
+
+def resolve_backend(requested: str) -> str:
+    if requested == "omnivoice":
+        resolve_runtime()
+        return "omnivoice"
+    if requested == "edge":
+        if not edge_tts_available():
+            raise SystemExit(
+                "edge-tts is not installed. Create a local venv and install it:\n"
+                "  python3 -m venv .venv-audio\n"
+                "  .venv-audio/bin/pip install edge-tts\n"
+                "  .venv-audio/bin/python scripts/generate_audio.py --backend edge\n"
+                "Or run npm run setup, which tries this automatically."
+            )
+        return "edge"
+    if omnivoice_available():
+        return "omnivoice"
+    if edge_tts_available():
+        return "edge"
+    raise SystemExit(
+        "No audio backend is ready.\n"
+        "- Easy path: pip install edge-tts, then npm run generate:audio\n"
+        "- High-quality local path: install OmniVoice, then npm run generate:audio -- --backend omnivoice\n"
+        "The simulator still works without this step: listening uses the browser's French voice."
+    )
+
+
+async def synthesize_edge_turn(text: str, voice: str, out_path: Path) -> None:
+    import edge_tts
+
+    edge_voice = EDGE_VOICES.get(voice)
+    if edge_voice is None:
+        raise SystemExit(f"No edge-tts voice for {voice!r}. Add it to EDGE_VOICES.")
+    communicate = edge_tts.Communicate(text, edge_voice)
+    await communicate.save(str(out_path))
+
+
+def concat_mp3(turn_paths: list[Path], out_path: Path) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as handle:
+            for path in turn_paths:
+                handle.write(f"file '{path}'\n")
+            list_path = handle.name
+        try:
+            completed = subprocess.run(
+                [ffmpeg, "-y", "-f", "concat", "-safe", "0", "-i", list_path, "-c", "copy", str(out_path)],
+                capture_output=True,
+            )
+        finally:
+            os.unlink(list_path)
+        if completed.returncode != 0:
+            detail = completed.stderr.decode("utf-8", errors="replace").strip()
+            raise SystemExit(f"ffmpeg failed to join dialogue turns:\n{detail}")
         return
 
+    with out_path.open("wb") as dest:
+        for path in turn_paths:
+            dest.write(path.read_bytes())
+
+
+def generate_with_omnivoice(pending: list[tuple[dict, Path]]) -> None:
     binary, model, codec = resolve_runtime()
     print(f"OmniVoice Q8 via {binary}")
     print(f"model: {model}")
@@ -272,8 +351,66 @@ def main() -> None:
                 turn_paths.append(turn_path)
             write_dialogue(turn_paths, out_path)
 
+
+def generate_with_edge(pending: list[tuple[dict, Path]]) -> None:
+    print("edge-tts French neural voices (network required, no C++ toolchain)")
+    with tempfile.TemporaryDirectory(prefix="edge-tts-") as tmp:
+        tmp_dir = Path(tmp)
+        for question, wav_path in pending:
+            out_path = sibling_mp3(wav_path)
+            print(f"generating {question['id']} -> {out_path.relative_to(REPO_ROOT)}")
+            turn_paths = []
+            for index, turn in enumerate(question["dialogueScript"]):
+                turn_path = tmp_dir / f"{question['id']}-{index}.mp3"
+                asyncio.run(synthesize_edge_turn(turn["text"], turn["voice"], turn_path))
+                turn_paths.append(turn_path)
+            concat_mp3(turn_paths, out_path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--exam", choices=["tef", "tcf", "all"], default="all")
+    parser.add_argument("--force", action="store_true", help="Regenerate even if the audio file already exists")
+    parser.add_argument("--backend", choices=["auto", "edge", "omnivoice"], default="auto")
+    args = parser.parse_args()
+
+    exams = ["tef", "tcf"] if args.exam == "all" else [args.exam]
+    pending = []
+    for exam in exams:
+        for question in load_questions(exam):
+            if question.get("stimulusType") != "audio" or not question.get("dialogueScript"):
+                continue
+            out_path = PUBLIC_ROOT / question["stimulusContent"].lstrip("/")
+            if audio_exists(out_path) and not args.force:
+                print(f"skip (exists): {question['id']}")
+                continue
+            pending.append((question, out_path))
+
+    if not pending:
+        print("Nothing to generate.")
+        return
+
+    backend = resolve_backend(args.backend)
+    if backend == "omnivoice":
+        generate_with_omnivoice(pending)
+    else:
+        generate_with_edge(pending)
+
     print(f"Done. Generated {len(pending)} file(s).")
 
 
+def reexec_audio_venv() -> None:
+    venv_root = REPO_ROOT / ".venv-audio"
+    venv_python = venv_root / "bin" / "python"
+    if not venv_python.is_file():
+        return
+    # Compare prefixes, not resolved binaries: a venv python is often a symlink
+    # to the same interpreter, but only the venv process sees edge-tts.
+    if Path(sys.prefix).resolve() == venv_root.resolve():
+        return
+    os.execv(str(venv_python), [str(venv_python), str(Path(__file__).resolve()), *sys.argv[1:]])
+
+
 if __name__ == "__main__":
+    reexec_audio_venv()
     main()
