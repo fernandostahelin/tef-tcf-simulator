@@ -68,6 +68,7 @@ model TaskSubmission {
   textResponse String?
   wordCount    Int?
   wordCountMet Boolean?
+  audioResponseUrl String? // speaking: local path of the recorded clip, if any
 
   mcqQuestionId   String? // references MCQQuestion.id in content JSON
   selectedChoiceId String? // references MCQChoice.id within that question

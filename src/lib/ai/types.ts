@@ -13,9 +13,16 @@ export interface ScoringOutput {
   improvementAreas: string[];
 }
 
+export interface AudioClip {
+  mimeType: string;
+  base64: string;
+}
+
 export interface ScoringProvider {
   id: string;
   modelId: string;
   /** Sends the rubric (system) + submission (userContent) and returns raw JSON text. */
   score(system: string, userContent: string): Promise<string>;
+  /** Optional multimodal path used by Gemini when a speaking clip is available. */
+  scoreWithAudio?(system: string, userContent: string, audio: AudioClip): Promise<string>;
 }

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getExamDefinition, getExamSection, getMcqQuestion, getTaskTemplate } from "@/lib/content";
-import { isMcqSectionType, OFFICIAL_DISCLAIMER } from "@/lib/content-types";
+import { isMcqSectionType, isSpeakingSectionType, OFFICIAL_DISCLAIMER } from "@/lib/content-types";
 import { toSpeechTurns } from "@/lib/listening-public";
 
 export async function GET(
@@ -52,6 +52,33 @@ export async function GET(
         };
       }
 
+      const scoringResult = s.scoringResult
+        ? {
+            linguistic: s.scoringResult.linguisticScore,
+            pragmatic: s.scoringResult.pragmaticScore,
+            sociolinguistic: s.scoringResult.sociolinguisticScore,
+            estimatedNclc: s.scoringResult.estimatedNclc,
+            confidence: s.scoringResult.confidence,
+            feedbackText: s.scoringResult.feedbackText,
+            strengthsHighlighted: JSON.parse(s.scoringResult.strengthsHighlighted),
+            improvementAreas: JSON.parse(s.scoringResult.improvementAreas),
+          }
+        : null;
+
+      if (isSpeakingSectionType(section?.type)) {
+        return {
+          id: s.id,
+          taskTemplateId: s.taskTemplateId,
+          taskType: getTaskTemplate(s.taskTemplateId)?.type,
+          transcript: s.textResponse,
+          wordCount: s.wordCount,
+          timeSpentSeconds: s.timeSpentSeconds,
+          hasAudio: Boolean(s.audioResponseUrl),
+          audioUrl: s.audioResponseUrl ? `/api/speaking-audio/${s.id}` : null,
+          scoringResult,
+        };
+      }
+
       return {
         id: s.id,
         taskTemplateId: s.taskTemplateId,
@@ -59,18 +86,7 @@ export async function GET(
         wordCount: s.wordCount,
         wordCountMet: s.wordCountMet,
         timeSpentSeconds: s.timeSpentSeconds,
-        scoringResult: s.scoringResult
-          ? {
-              linguistic: s.scoringResult.linguisticScore,
-              pragmatic: s.scoringResult.pragmaticScore,
-              sociolinguistic: s.scoringResult.sociolinguisticScore,
-              estimatedNclc: s.scoringResult.estimatedNclc,
-              confidence: s.scoringResult.confidence,
-              feedbackText: s.scoringResult.feedbackText,
-              strengthsHighlighted: JSON.parse(s.scoringResult.strengthsHighlighted),
-              improvementAreas: JSON.parse(s.scoringResult.improvementAreas),
-            }
-          : null,
+        scoringResult,
       };
     });
 

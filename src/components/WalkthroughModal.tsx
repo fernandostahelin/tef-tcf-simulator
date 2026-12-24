@@ -15,7 +15,7 @@ const STEPS = [
   {
     title: "Bienvenue",
     body: (examLabel: string) =>
-      `Ce simulateur vous entraîne aux épreuves de compréhension orale, de compréhension écrite et d'expression écrite du ${examLabel}, dans des conditions proches de l'examen réel : temps limité, pas de retour en arrière, correction automatique pour les compréhensions et par IA pour l'expression écrite.`,
+      `Ce simulateur vous entraîne aux quatre épreuves du ${examLabel} : compréhension orale, compréhension écrite, expression écrite, puis expression orale, dans des conditions proches de l'examen réel : temps limité, pas de retour en arrière, correction automatique pour les compréhensions et par IA pour les expressions écrite et orale.`,
   },
   {
     title: "Déroulement",
@@ -25,7 +25,7 @@ const STEPS = [
   {
     title: "Correction et résultat",
     body: () =>
-      `Vos réponses de compréhension orale et de compréhension écrite sont corrigées automatiquement. Pour l'expression écrite, un modèle d'intelligence artificielle évalue votre texte selon les critères linguistique, pragmatique et sociolinguistique utilisés dans l'examen réel. À la fin, vous obtenez un niveau NCLC/CLB estimé par section, accompagné de retours qualitatifs. ${OFFICIAL_DISCLAIMER}`,
+      `Vos réponses de compréhension orale et de compréhension écrite sont corrigées automatiquement. Pour l'expression écrite et l'expression orale, un modèle d'intelligence artificielle évalue votre production. L'oral peut être enregistré au microphone ; sans micro, une transcription suffit pour terminer la tâche. À la fin, vous obtenez un niveau NCLC/CLB estimé pour Listening, Reading, Writing et Speaking, plus une estimation globale. ${OFFICIAL_DISCLAIMER}`,
   },
 ];
 

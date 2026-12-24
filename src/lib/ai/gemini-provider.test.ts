@@ -40,7 +40,7 @@ describe("Gemini scoring provider", () => {
   });
 
   it("falls back to prompt-based JSON when a Gemma model rejects system instructions", async () => {
-    const calls: Array<{ contents: string; config?: { systemInstruction?: string } }> = [];
+    const calls: Array<{ contents: unknown; config?: { systemInstruction?: string } }> = [];
     const provider = createGeminiProvider({
       apiKey: "test-key",
       modelId: "gemma-3-27b-it",
@@ -53,13 +53,13 @@ describe("Gemini scoring provider", () => {
     const text = await provider.score("rubrique", "réponse");
     assert.equal(text, scoringJson);
     assert.equal(calls.length, 1);
-    assert.match(calls[0].contents, /rubrique/);
-    assert.match(calls[0].contents, /réponse/);
+    assert.match(String(calls[0].contents), /rubrique/);
+    assert.match(String(calls[0].contents), /réponse/);
     assert.equal(calls[0].config, undefined);
   });
 
   it("falls back after a capability error on a model that usually supports structured output", async () => {
-    const calls: Array<{ contents: string; config?: { systemInstruction?: string } }> = [];
+    const calls: Array<{ contents: unknown; config?: { systemInstruction?: string } }> = [];
     const provider = createGeminiProvider({
       apiKey: "test-key",
       modelId: "gemini-flash-latest",
@@ -89,6 +89,37 @@ describe("Gemini scoring provider", () => {
     });
 
     await assert.rejects(() => provider.score("rubrique", "texte"), /API key not valid/);
+  });
+
+  it("sends multimodal inline audio when scoreWithAudio is used", async () => {
+    const calls: Array<{ contents: unknown }> = [];
+    const provider = createGeminiProvider({
+      apiKey: "test-key",
+      modelId: "gemini-flash-latest",
+      generateContent: async (params) => {
+        calls.push(params);
+        return { text: scoringJson };
+      },
+    });
+
+    assert.ok(provider.scoreWithAudio);
+    const text = await provider.scoreWithAudio!("rubrique orale", "transcription", {
+      mimeType: "audio/webm",
+      base64: "abc123",
+    });
+    assert.equal(text, scoringJson);
+    assert.deepEqual(calls[0], {
+      model: "gemini-flash-latest",
+      contents: [
+        { text: "transcription" },
+        { inlineData: { mimeType: "audio/webm", data: "abc123" } },
+      ],
+      config: {
+        systemInstruction: "rubrique orale",
+        responseMimeType: "application/json",
+        responseJsonSchema: SCORING_SCHEMA,
+      },
+    });
   });
 
   it("detects Gemma capability errors", () => {

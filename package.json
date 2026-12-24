@@ -2,7 +2,7 @@
   "name": "tef-tcf-simulator",
   "version": "0.1.0",
   "private": true,
-  "description": "Unofficial TEF/TCF Canada exam simulator (listening, reading, and writing)",
+  "description": "Unofficial TEF/TCF Canada exam simulator (listening, reading, writing, and speaking)",
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/ensure-ready.mjs",

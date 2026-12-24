@@ -1,0 +1,40 @@
+[
+  {
+    "id": "tef-eo-task-a",
+    "sectionId": "tef-expression-orale",
+    "order": 1,
+    "type": "speaking_info",
+    "durationMin": 5,
+    "prepMin": 0,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "vous",
+    "cecrLevelRange": ["A2", "B2"],
+    "instructionsTemplate": "Section A — obtenir des informations : posez des questions précises pour obtenir tous les renseignements utiles sur la situation proposée. Vous disposez de 5 minutes.",
+    "evaluationCriteria": [
+      "aisance et prononciation",
+      "pertinence et variété des questions",
+      "morphosyntaxe",
+      "capacité à obtenir les informations nécessaires"
+    ]
+  },
+  {
+    "id": "tef-eo-task-b",
+    "sectionId": "tef-expression-orale",
+    "order": 2,
+    "type": "speaking_persuade",
+    "durationMin": 10,
+    "prepMin": 1,
+    "minWords": 0,
+    "maxWords": 0,
+    "register": "tu",
+    "cecrLevelRange": ["B1", "C1"],
+    "instructionsTemplate": "Section B — convaincre un ami : vous avez 1 minute de préparation, puis vous devez persuader un ami d'accepter votre proposition. Présentez des arguments, répondez aux objections possibles et restez convaincant.",
+    "evaluationCriteria": [
+      "aisance et prononciation",
+      "richesse lexicale",
+      "morphosyntaxe",
+      "force de persuasion et adaptation au registre familier"
+    ]
+  }
+]

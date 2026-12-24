@@ -39,7 +39,12 @@ export type TaskType =
   | "argumentative_synthesis"
   | "argumentative_essay"
   | "listening_mcq"
-  | "reading_mcq";
+  | "reading_mcq"
+  | "speaking_interview"
+  | "speaking_interaction"
+  | "speaking_opinion"
+  | "speaking_info"
+  | "speaking_persuade";
 
 export type Register = "tu" | "vous" | "either";
 
@@ -49,6 +54,8 @@ export interface TaskTemplate {
   order: number;
   type: TaskType;
   durationMin: number;
+  /** Preparation time in minutes, included in durationMin. Speaking tasks only. */
+  prepMin?: number;
   minWords: number;
   maxWords: number;
   register: Register;
@@ -129,4 +136,18 @@ export function isMcqSectionType(type: SectionType | undefined): boolean {
 
 export function isMcqTaskType(type: TaskType | undefined): boolean {
   return type === "listening_mcq" || type === "reading_mcq";
+}
+
+export function isSpeakingSectionType(type: SectionType | undefined): boolean {
+  return type === "expression_orale";
+}
+
+export function isSpeakingTaskType(type: TaskType | undefined): boolean {
+  return (
+    type === "speaking_interview" ||
+    type === "speaking_interaction" ||
+    type === "speaking_opinion" ||
+    type === "speaking_info" ||
+    type === "speaking_persuade"
+  );
 }

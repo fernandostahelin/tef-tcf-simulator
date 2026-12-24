@@ -82,7 +82,12 @@ type TaskType =
   | "argumentative_synthesis"  // synthesis of 2 documents + opinion
   | "argumentative_essay"      // argumentative essay (TEF task 2)
   | "listening_mcq"            // listening comprehension, multiple choice
-  | "reading_mcq";             // reading comprehension, multiple choice
+  | "reading_mcq"              // reading comprehension, multiple choice
+  | "speaking_interview"       // TCF speaking task 1
+  | "speaking_interaction"     // TCF speaking task 2
+  | "speaking_opinion"         // TCF speaking task 3
+  | "speaking_info"            // TEF speaking section A
+  | "speaking_persuade";       // TEF speaking section B
 
 type Register = "tu" | "vous" | "either";
 
@@ -92,6 +97,7 @@ interface TaskTemplate {
   order: number;                // 1, 2, 3...
   type: TaskType;
   durationMin: number;
+  prepMin?: number;              // speaking preparation time, included in durationMin
   minWords: number;
   maxWords: number;
   register: Register;
@@ -217,7 +223,7 @@ interface TaskSubmission {
   id: string;
   sectionAttemptId: SectionAttempt["id"];
   taskTemplateId: TaskTemplate["id"];
-  promptItemId?: PromptItem["id"];   // writing tasks only
+  promptItemId?: PromptItem["id"];   // writing and speaking tasks
 
   // MCQ tasks (comprehension_orale / comprehension_ecrite). Phase 2 draws exactly
   // one MCQQuestion per TaskTemplate (mirrors how one PromptItem is drawn per
@@ -228,7 +234,7 @@ interface TaskSubmission {
   // fields specific to writing/speaking expression
   textResponse?: string;
   wordCount?: number;
-  audioResponseUrl?: string;         // phase 3 (speaking)
+  audioResponseUrl?: string;         // speaking: local path of the recorded clip
   timeSpentSeconds: number;
   wordCountMet?: boolean;            // writing only; if the minimum wasn't reached → penalized
   submittedAt: string;

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tef-eo-task-a-a2-01",
+    "taskTemplateId": "tef-eo-task-a",
+    "cecrLevel": "A2",
+    "title": "Un cours de français du soir",
+    "promptText": "Vous voulez vous inscrire à un cours de français du soir près de chez vous. Posez des questions au secrétariat pour connaître les jours, les horaires, le prix, le niveau, le nombre d'élèves et le matériel à apporter.",
+    "tags": ["études", "vie quotidienne"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-eo-task-a-b1-01",
+    "taskTemplateId": "tef-eo-task-a",
+    "cecrLevel": "B1",
+    "title": "Une colocation à visiter",
+    "promptText": "Vous avez trouvé une annonce de colocation. Posez des questions à la personne qui habite déjà l'appartement : loyer, charges, règles de vie commune, transports, disponibilité, et ce qui est inclus dans le logement.",
+    "tags": ["logement", "vie quotidienne"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-eo-task-a-b2-01",
+    "taskTemplateId": "tef-eo-task-a",
+    "cecrLevel": "B2",
+    "title": "Un stage en entreprise",
+    "promptText": "Une entreprise propose un stage de trois mois. Interrogez la responsable des stages pour comprendre les missions, l'encadrement, les horaires, la rémunération éventuelle, les compétences attendues et les possibilités d'embauche ensuite.",
+    "tags": ["travail", "formation"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-eo-task-b-b1-01",
+    "taskTemplateId": "tef-eo-task-b",
+    "cecrLevel": "B1",
+    "title": "Convaincre un ami de faire du bénévolat",
+    "promptText": "Un ami hésite à rejoindre une banque alimentaire le samedi matin. Convainquez-le d'essayer pendant un mois. Expliquez pourquoi cela peut être utile, rassurant et compatible avec son emploi du temps.",
+    "tags": ["amitié", "engagement"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-eo-task-b-b2-01",
+    "taskTemplateId": "tef-eo-task-b",
+    "cecrLevel": "B2",
+    "title": "Convaincre un ami de réduire ses déchets",
+    "promptText": "Un ami trouve trop contraignant de trier, de réutiliser et d'acheter moins d'emballages. Convainquez-le d'adopter quelques habitudes simples pendant trois mois, en répondant à ses objections.",
+    "tags": ["environnement", "amitié"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-eo-task-b-c1-01",
+    "taskTemplateId": "tef-eo-task-b",
+    "cecrLevel": "C1",
+    "title": "Convaincre un ami de suivre une formation",
+    "promptText": "Un ami envisage de rester dans un emploi peu stimulant plutôt que de suivre une formation du soir pour changer de métier. Convainquez-le que cet effort temporaire peut ouvrir des perspectives plus solides, tout en reconnaissant les difficultés concrètes.",
+    "tags": ["travail", "formation", "amitié"],
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  }
+]
