@@ -1,0 +1,206 @@
+[
+  {
+    "id": "tef-ce-q1a",
+    "taskTemplateId": "tef-ce-task-1",
+    "cecrLevel": "A1",
+    "stimulusType": "text",
+    "stimulusContent": "BOULANGERIE MARTIN\n\nOuvert du mardi au dimanche\n7 h – 19 h\nFermé le lundi\n\nPain chaud à partir de 7 h 30.",
+    "questionText": "Quel jour la boulangerie est-elle fermée ?",
+    "choices": [
+      { "id": "a", "text": "Le dimanche" },
+      { "id": "b", "text": "Le mardi" },
+      { "id": "c", "text": "Le lundi" },
+      { "id": "d", "text": "Le samedi" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q1b",
+    "taskTemplateId": "tef-ce-task-1",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "CENTRE SPORTIF — COURS DE YOGA\n\nNouveau cours le mercredi à 18 h 30, salle 2.\nInscription à l'accueil avant mardi midi.\nPlaces limitées à 12 personnes.\nTapis fournis sur place.",
+    "questionText": "Quand faut-il s'inscrire au cours de yoga ?",
+    "choices": [
+      { "id": "a", "text": "Mercredi à 18 h 30" },
+      { "id": "b", "text": "Avant mardi midi" },
+      { "id": "c", "text": "Le jour même, à l'entrée de la salle" },
+      { "id": "d", "text": "Seulement si l'on apporte son tapis" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q2a",
+    "taskTemplateId": "tef-ce-task-2",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "De : Sophie Nguyen\nÀ : Paul Berger\nObjet : clés du local\n\nBonjour Paul,\n\nJe serai en formation demain matin. Peux-tu ouvrir le local à 8 h 45 et laisser les clés dans le tiroir du bureau d'accueil après 17 h ?\nMerci beaucoup,\nSophie",
+    "questionText": "Que demande Sophie à Paul ?",
+    "choices": [
+      { "id": "a", "text": "De la remplacer pendant toute la formation" },
+      { "id": "b", "text": "D'ouvrir le local le matin et de ranger les clés le soir" },
+      { "id": "c", "text": "De changer la serrure du local" },
+      { "id": "d", "text": "De reporter la formation" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q2b",
+    "taskTemplateId": "tef-ce-task-2",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "Salut Inès,\n\nLe propriétaire passera samedi entre 10 h et midi pour vérifier le chauffage. Je ne serai pas là : je pars chez mes parents dès vendredi soir. Tu peux rester à l'appartement à ce moment-là ? Il suffit de lui ouvrir et de lui montrer le radiateur du salon, qui fait un bruit bizarre.\nMerci !\nKarim",
+    "questionText": "Pourquoi Karim demande-t-il de l'aide à Inès ?",
+    "choices": [
+      { "id": "a", "text": "Il veut qu'elle répare elle-même le chauffage" },
+      { "id": "b", "text": "Il sera absent pendant la visite du propriétaire" },
+      { "id": "c", "text": "Il a perdu les clés de l'appartement" },
+      { "id": "d", "text": "Il souhaite déménager samedi" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q3a",
+    "taskTemplateId": "tef-ce-task-3",
+    "cecrLevel": "A2",
+    "stimulusType": "text",
+    "stimulusContent": "NOTE INTERNE — SALLE DE RÉUNION\n\nMerci de réserver la salle au moins 24 heures à l'avance sur le calendrier partagé.\nÀ la fin de chaque réunion, effacez le tableau et replacez les chaises autour de la table.\nLes visiteurs externes doivent être inscrits à l'accueil avant d'entrer dans l'étage.",
+    "questionText": "Que faut-il faire pour utiliser la salle de réunion ?",
+    "choices": [
+      { "id": "a", "text": "La réserver au moins 24 heures à l'avance" },
+      { "id": "b", "text": "Demander l'autorisation le jour même" },
+      { "id": "c", "text": "Apporter son propre tableau" },
+      { "id": "d", "text": "Venir uniquement avec des visiteurs externes" }
+    ],
+    "correctChoiceId": "a",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q3b",
+    "taskTemplateId": "tef-ce-task-3",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "PROCÉDURE — DEMANDES DE CONGÉ\n\nToute demande de congé doit être saisie dans l'outil RH au moins dix jours ouvrables avant la date de départ. Une demande tardive ne sera examinée que si le service peut encore s'organiser.\nLe responsable a cinq jours pour répondre. Sans réponse dans ce délai, le salarié doit relancer par courriel, et non considérer le congé comme accepté.\nLes congés déjà validés apparaissent en vert dans le calendrier d'équipe.",
+    "questionText": "Que doit faire un salarié si son responsable ne répond pas dans les cinq jours ?",
+    "choices": [
+      { "id": "a", "text": "Partir quand même, car le silence vaut acceptation" },
+      { "id": "b", "text": "Annuler automatiquement sa demande" },
+      { "id": "c", "text": "Relancer son responsable par courriel" },
+      { "id": "d", "text": "Saisir une nouvelle demande pour une autre date" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q4a",
+    "taskTemplateId": "tef-ce-task-4",
+    "cecrLevel": "B1",
+    "stimulusType": "text",
+    "stimulusContent": "COMMUNIQUÉ — COLLECTE DES ENCOMBRANTS\n\nLa prochaine collecte aura lieu le samedi 21 juin. Sortez vos objets la veille, après 19 h, sur le trottoir, sans bloquer le passage des piétons.\nSont acceptés : meubles, matelas, électroménager. Sont refusés : pots de peinture, pneus, déchets de construction.\nLes objets non conformes resteront sur place et devront être repris par le résident.",
+    "questionText": "Quel est l'objectif de ce communiqué ?",
+    "choices": [
+      { "id": "a", "text": "Vendre des meubles d'occasion" },
+      { "id": "b", "text": "Expliquer quand et comment déposer les encombrants" },
+      { "id": "c", "text": "Annoncer la fermeture de la déchetterie" },
+      { "id": "d", "text": "Interdire tout dépôt sur le trottoir" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q4b",
+    "taskTemplateId": "tef-ce-task-4",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "MAISON DE QUARTIER — APPEL À BÉNÉVOLES\n\nNous cherchons des personnes disponibles deux heures par semaine pour accompagner des élèves du primaire après l'école.\nAucune formation d'enseignant n'est exigée : une séance d'accueil est prévue le 3 septembre. En revanche, un extrait de casier judiciaire récent sera demandé, car l'activité se déroule auprès de mineurs.\nLes bénévoles qui s'engagent pour tout le trimestre recevront une carte de transport. Ceux qui ne peuvent venir qu'occasionnellement restent les bienvenus, sans cette contrepartie.",
+    "questionText": "Quelle condition est obligatoire pour accompagner les élèves ?",
+    "choices": [
+      { "id": "a", "text": "Être enseignant diplômé" },
+      { "id": "b", "text": "S'engager pour tout le trimestre" },
+      { "id": "c", "text": "Fournir un extrait de casier judiciaire récent" },
+      { "id": "d", "text": "Posséder déjà une carte de transport" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q5a",
+    "taskTemplateId": "tef-ce-task-5",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "La médiathèque a prolongé ses horaires du jeudi jusqu'à 21 h, à titre expérimental, jusqu'en décembre. L'objectif affiché est d'accueillir les personnes qui travaillent tard et ne peuvent pas venir en journée.\nAprès deux mois, la fréquentation du jeudi soir reste modeste. Les agents notent surtout la présence d'étudiants, déjà nombreux l'après-midi. Plusieurs usagers interrogés disent apprécier le calme, mais regrettent que l'espace jeunesse ferme toujours à 18 h.\nLa direction n'a pas encore décidé de reconduire l'expérience. Elle attend les chiffres de l'automne, période où les soirées deviennent plus attractives, avant de juger si l'ouverture tardive répond vraiment à un besoin ou seulement à une demande de principe.",
+    "questionText": "Que suggère le texte sur l'avenir de l'ouverture tardive ?",
+    "choices": [
+      { "id": "a", "text": "Elle est déjà définitivement adoptée" },
+      { "id": "b", "text": "La direction attend encore des données avant de trancher" },
+      { "id": "c", "text": "Elle sera arrêtée dès la semaine prochaine" },
+      { "id": "d", "text": "L'espace jeunesse restera ouvert jusqu'à 21 h" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q5b",
+    "taskTemplateId": "tef-ce-task-5",
+    "cecrLevel": "C1",
+    "stimulusType": "text",
+    "stimulusContent": "Pour réduire les déchets, plusieurs épiceries du centre ont cessé de proposer des sacs gratuits et installé un rayon de contenants réutilisables. Les clients réguliers s'y sont faits assez vite. Les visiteurs de passage, eux, découvrent souvent la règle à la caisse, ce qui ralentit la file et irrite parfois le personnel.\nCertains commerçants craignent aussi un effet d'image : à force de présenter la mesure comme un geste militant, ils redoutent d'éloigner une clientèle qui vient surtout chercher un commerce de proximité, sans discours. D'autres répondent que le vrai risque serait de reculer trop tôt, avant que l'habitude ne s'installe.\nLa chambre de commerce locale propose une solution intermédiaire : maintenir l'interdiction des sacs gratuits, mais offrir un sac en papier payant pendant encore six mois, le temps que les nouveaux clients s'adaptent.",
+    "questionText": "Que propose la chambre de commerce ?",
+    "choices": [
+      { "id": "a", "text": "Revenir immédiatement aux sacs gratuits" },
+      { "id": "b", "text": "Interdire tous les sacs, y compris en papier" },
+      { "id": "c", "text": "Garder l'interdiction des sacs gratuits tout en offrant une transition temporaire" },
+      { "id": "d", "text": "Fermer le rayon de contenants réutilisables" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q6a",
+    "taskTemplateId": "tef-ce-task-6",
+    "cecrLevel": "B2",
+    "stimulusType": "text",
+    "stimulusContent": "On entend souvent que les jeunes « ne lisent plus ». Le constat mérite d'être précisé. Ils lisent moins de romans imprimés, c'est vrai, mais ils passent beaucoup de temps sur des textes courts : messages, articles partagés, fils d'actualité. Ce n'est pas une absence de lecture ; c'est une autre manière de lire, plus fragmentée.\nLe problème n'est donc pas seulement quantitatif. Lire un roman demande de tenir une attention longue, de suivre une voix, d'accepter de ne pas tout comprendre tout de suite. Ces habitudes se construisent, elles ne tombent pas du ciel. Si l'école et les bibliothèques se contentent de déplorer le recul du livre, sans proposer des passerelles depuis les lectures déjà pratiquées, elles risquent de parler à un public qui ne se reconnaît plus dans leur discours.\nDéfendre la lecture longue n'oblige pas à mépriser les autres formes. Cela oblige plutôt à les relier.",
+    "questionText": "Quelle est l'idée principale de ce texte ?",
+    "choices": [
+      { "id": "a", "text": "Les jeunes ne lisent plus aucun texte" },
+      { "id": "b", "text": "Il faut interdire les lectures numériques" },
+      { "id": "c", "text": "Les jeunes lisent autrement, et il faut relier ces pratiques à la lecture longue" },
+      { "id": "d", "text": "Les bibliothèques devraient cesser de prêter des romans" }
+    ],
+    "correctChoiceId": "c",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "tef-ce-q6b",
+    "taskTemplateId": "tef-ce-task-6",
+    "cecrLevel": "C1",
+    "stimulusType": "text",
+    "stimulusContent": "La densification des villes est souvent présentée comme la réponse évidente à la crise du logement : construire plus haut, plus près des transports, pour éviter l'étalement. Sur le papier, l'argument tient. Dans les faits, il se heurte à une question que les plans d'urbanisme traitent trop vite : densifier pour qui ?\nSi les nouveaux logements restent inaccessibles aux ménages modestes, la densification ne résout pas la crise ; elle la déplace. Les habitants déjà installés voient leur quartier changer, tandis que ceux qui cherchent un toit abordable sont renvoyés plus loin, précisément là où les transports sont rares.\nCela ne signifie pas qu'il faille geler la construction. Cela signifie qu'un projet dense n'est socialement utile que s'il réserve une part réelle de logements accessibles, et s'il maintient des services du quotidien à distance de marche. Sans ces conditions, la densité devient un slogan plus qu'une politique.",
+    "questionText": "Quelle position l'auteur défend-il ?",
+    "choices": [
+      { "id": "a", "text": "Il faut arrêter toute construction en ville" },
+      { "id": "b", "text": "La densification n'est utile que si elle reste accessible et accompagnée de services de proximité" },
+      { "id": "c", "text": "L'étalement urbain est toujours préférable à la densité" },
+      { "id": "d", "text": "Seuls les ménages aisés devraient habiter près des transports" }
+    ],
+    "correctChoiceId": "b",
+    "createdBy": "maintainer",
+    "reviewStatus": "approved"
+  }
+]

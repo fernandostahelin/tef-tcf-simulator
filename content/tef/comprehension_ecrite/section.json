@@ -1,0 +1,19 @@
+{
+  "id": "tef-comprehension-ecrite",
+  "examId": "tef-canada",
+  "type": "comprehension_ecrite",
+  "durationMin": 18,
+  "taskTemplateIds": [
+    "tef-ce-task-1",
+    "tef-ce-task-2",
+    "tef-ce-task-3",
+    "tef-ce-task-4",
+    "tef-ce-task-5",
+    "tef-ce-task-6"
+  ],
+  "allowBacktrack": false,
+  "toolsAllowed": {
+    "dictionary": false,
+    "spellcheck": false
+  }
+}

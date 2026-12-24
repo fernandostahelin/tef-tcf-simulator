@@ -16,13 +16,13 @@ const EXAMS = [
     id: "tef-canada",
     label: "TEF Canada",
     description:
-      "Compréhension orale (6 questions, ~6 min) puis expression écrite — message court (20 min) + essai argumentatif (40 min)",
+      "Compréhension orale (6 questions, ~6 min), compréhension écrite (6 questions, ~18 min), puis expression écrite — message court (20 min) + essai argumentatif (40 min)",
   },
   {
     id: "tcf-canada",
     label: "TCF Canada",
     description:
-      "Compréhension orale (6 questions, ~6 min) puis expression écrite — message court (10 min) + récit (20 min) + synthèse et opinion (30 min)",
+      "Compréhension orale (6 questions, ~6 min), compréhension écrite (6 questions, ~18 min), puis expression écrite — message court (10 min) + récit (20 min) + synthèse et opinion (30 min)",
   },
 ];
 
@@ -101,13 +101,13 @@ export default function HomePage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">
-          Simulateur TEF/TCF Canada — Compréhension orale &amp; Expression écrite
+          Simulateur TEF/TCF Canada — Compréhension orale, Compréhension écrite &amp; Expression écrite
         </h1>
         <p className="mt-2 text-sm text-slate-600">
           Choisissez votre examen et votre niveau cible pour démarrer une simulation
           chronométrée, sans retour en arrière, fidèle au format réel. La compréhension
-          orale est corrigée automatiquement ; un modèle IA évalue ensuite votre
-          expression écrite selon les critères officiels.
+          orale et la compréhension écrite sont corrigées automatiquement ; un modèle
+          IA évalue ensuite votre expression écrite selon les critères officiels.
         </p>
       </div>
 
@@ -163,8 +163,8 @@ export default function HomePage() {
           role="status"
           className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
         >
-          {scoringHint} La compréhension orale reste utilisable ; la correction de
-          l&rsquo;écrit attend cette configuration.
+          {scoringHint} Les compréhensions orale et écrite restent utilisables ; la
+          correction de l&rsquo;écrit attend cette configuration.
         </p>
       )}
 

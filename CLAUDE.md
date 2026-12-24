@@ -42,9 +42,10 @@ Routing reflects this: task pages live at `app/attempt/[attemptId]/section/[sect
 
 - **TCF Canada — Expression Écrite**: 3 tasks, 60 min total (short message ~10min / narrative ~20min / synthesis+opinion ~30min)
 - **TEF Canada — Expression Écrite**: 2 tasks, 60 min total (short message ~20min / argumentative essay ~40min)
-- **Compréhension Orale (TEF + TCF)**: 6 `listening_mcq` tasks, one `MCQQuestion` (2+ speaker dialogue, multiple choice) drawn per task, auto-scored (no AI call) via `method: "mcq_auto"`, correct-count banded to NCLC through `CLBConversionTable`. Both exams open with this section, followed by Expression Écrite — see `ExamDefinition.sections` order.
+- **Compréhension Orale (TEF + TCF)**: 6 `listening_mcq` tasks, one `MCQQuestion` (2+ speaker dialogue, multiple choice) drawn per task, auto-scored (no AI call) via `method: "mcq_auto"`, correct-count banded to NCLC through `CLBConversionTable`.
+- **Compréhension Écrite (TEF + TCF)**: 6 `reading_mcq` tasks, one `MCQQuestion` (original French passage, multiple choice) drawn per task, auto-scored the same way as listening. Both exams run sections in official order: listening → reading → writing — see `ExamDefinition.sections`.
 
-The simulation engine must be **configurable per `TaskTemplate`**, never hardcoded to a fixed number of tasks. TEF and TCF share ~80% of the logic (timer, no-backtrack navigation); task-type-specific rendering (writing editor+word counter vs. listening audio+choices) lives in separate view components (`src/components/WritingTaskView.tsx`, `src/components/ListeningTaskView.tsx`) behind a shared chrome — the difference otherwise lives entirely in the JSON config.
+The simulation engine must be **configurable per `TaskTemplate`**, never hardcoded to a fixed number of tasks. TEF and TCF share ~80% of the logic (timer, no-backtrack navigation); task-type-specific rendering (writing editor+word counter vs. listening audio+choices vs. reading passage+choices) lives in separate view components (`src/components/WritingTaskView.tsx`, `src/components/ListeningTaskView.tsx`, `src/components/ReadingTaskView.tsx`) behind a shared chrome — the difference otherwise lives entirely in the JSON config.
 
 ## MVP scope (Phase 1)
 
@@ -61,17 +62,17 @@ Build **only** the writing section, for both exams, with:
 
 - [x] `listening_mcq` task type + `MCQQuestion`/`DialogueTurn` content types
 - [x] Original `comprehension_orale` content (6 questions each, TEF + TCF), audio generated on demand via OmniVoice Q8, never committed
-- [x] Combined multi-section exam attempt (listening → writing, back-to-back, matching real exam order)
+- [x] Combined multi-section exam attempt (listening → reading → writing, back-to-back, matching real exam order)
 - [x] Auto-scored MCQ submissions, per-section + overall NCLC estimates
-- [ ] Reading comprehension (`comprehension_ecrite`) — same MCQ engine, no audio, natural fast-follow
+- [x] Reading comprehension (`comprehension_ecrite`) — same MCQ engine, original text passages, no audio
 
 **Out of scope for now** (future phase): speaking (audio recording + transcription + scoring), full user accounts, progress history.
 
 ## Roadmap
 
 1. **Phase 1**: writing expression, TEF + TCF, AI-assisted scoring — done
-2. **Phase 2** (current): listening comprehension shipped; reading comprehension still pending within this phase
-3. **Phase 3**: speaking expression (audio recording + transcription + scoring) — save for last, it's the most complex
+2. **Phase 2**: listening and reading comprehension shipped
+3. **Phase 3** (current): speaking expression (audio recording + transcription + scoring) — save for last, it's the most complex
 
 ## Conventions
 

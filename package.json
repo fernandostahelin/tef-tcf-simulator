@@ -2,7 +2,7 @@
   "name": "tef-tcf-simulator",
   "version": "0.1.0",
   "private": true,
-  "description": "Unofficial TEF/TCF Canada exam simulator (Phase 1: writing expression, AI-assisted scoring)",
+  "description": "Unofficial TEF/TCF Canada exam simulator (listening, reading, and writing)",
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/ensure-ready.mjs",

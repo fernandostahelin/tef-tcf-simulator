@@ -19,6 +19,14 @@ import tcfCoSectionJson from "../../content/tcf/comprehension_orale/section.json
 import tcfCoTaskTemplatesJson from "../../content/tcf/comprehension_orale/task-templates.json";
 import tcfCoQuestionsJson from "../../content/tcf/comprehension_orale/questions.json";
 
+import tefCeSectionJson from "../../content/tef/comprehension_ecrite/section.json";
+import tefCeTaskTemplatesJson from "../../content/tef/comprehension_ecrite/task-templates.json";
+import tefCeQuestionsJson from "../../content/tef/comprehension_ecrite/questions.json";
+
+import tcfCeSectionJson from "../../content/tcf/comprehension_ecrite/section.json";
+import tcfCeTaskTemplatesJson from "../../content/tcf/comprehension_ecrite/task-templates.json";
+import tcfCeQuestionsJson from "../../content/tcf/comprehension_ecrite/questions.json";
+
 import clbConversionTableJson from "../../content/clb-conversion-table.json";
 
 import {
@@ -43,6 +51,8 @@ const examSections: Record<string, ExamSection> = {
   "tcf-expression-ecrite": tcfSectionJson as ExamSection,
   "tef-comprehension-orale": tefCoSectionJson as ExamSection,
   "tcf-comprehension-orale": tcfCoSectionJson as ExamSection,
+  "tef-comprehension-ecrite": tefCeSectionJson as ExamSection,
+  "tcf-comprehension-ecrite": tcfCeSectionJson as ExamSection,
 };
 
 const taskTemplatesBySection: Record<string, TaskTemplate[]> = {
@@ -50,6 +60,8 @@ const taskTemplatesBySection: Record<string, TaskTemplate[]> = {
   "tcf-expression-ecrite": tcfTaskTemplatesJson as TaskTemplate[],
   "tef-comprehension-orale": tefCoTaskTemplatesJson as TaskTemplate[],
   "tcf-comprehension-orale": tcfCoTaskTemplatesJson as TaskTemplate[],
+  "tef-comprehension-ecrite": tefCeTaskTemplatesJson as TaskTemplate[],
+  "tcf-comprehension-ecrite": tcfCeTaskTemplatesJson as TaskTemplate[],
 };
 
 const allTaskTemplates: TaskTemplate[] = [
@@ -57,6 +69,8 @@ const allTaskTemplates: TaskTemplate[] = [
   ...(tcfTaskTemplatesJson as TaskTemplate[]),
   ...(tefCoTaskTemplatesJson as TaskTemplate[]),
   ...(tcfCoTaskTemplatesJson as TaskTemplate[]),
+  ...(tefCeTaskTemplatesJson as TaskTemplate[]),
+  ...(tcfCeTaskTemplatesJson as TaskTemplate[]),
 ];
 
 const allPrompts: PromptItem[] = [
@@ -67,6 +81,8 @@ const allPrompts: PromptItem[] = [
 const allMcqQuestions: MCQQuestion[] = [
   ...(tefCoQuestionsJson as MCQQuestion[]),
   ...(tcfCoQuestionsJson as MCQQuestion[]),
+  ...(tefCeQuestionsJson as MCQQuestion[]),
+  ...(tcfCeQuestionsJson as MCQQuestion[]),
 ];
 
 const clbConversionTable = clbConversionTableJson as CLBConversionTable;

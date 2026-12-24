@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     !sectionAttemptId ||
     !taskTemplateId ||
     !mcqQuestionId ||
-    !selectedChoiceId ||
+    typeof selectedChoiceId !== "string" ||
     typeof timeSpentSeconds !== "number"
   ) {
     return NextResponse.json({ error: "Champs manquants ou invalides." }, { status: 400 });
