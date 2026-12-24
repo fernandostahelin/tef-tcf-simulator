@@ -1,10 +1,14 @@
 "use client";
 
 import type { MCQQuestion, PromptItem, TaskTemplate } from "./content-types";
+import type { SpeechTurn } from "./speech-fallback";
 
-// Shape returned by GET /api/mcq — the answer key and authoring-only
-// dialogueScript are stripped server-side before reaching the client.
-export type PublicMcqQuestion = Omit<MCQQuestion, "correctChoiceId" | "dialogueScript">;
+// Shape returned by GET /api/mcq — the answer key is stripped server-side.
+// speechTurns are kept off-screen so the player can speak the dialogue when
+// no generated audio file is present.
+export type PublicMcqQuestion = Omit<MCQQuestion, "correctChoiceId" | "dialogueScript"> & {
+  speechTurns?: SpeechTurn[];
+};
 
 const ANON_USER_KEY = "tef-tcf-anon-user-id";
 

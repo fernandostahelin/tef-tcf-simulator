@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getTaskTemplate, getPromptItem } from "@/lib/content";
-import { scoreWritingTask, SCORING_MODEL, OFFICIAL_DISCLAIMER } from "@/lib/ai";
+import { scoreWritingTask, getScoringModel, OFFICIAL_DISCLAIMER } from "@/lib/ai";
 import { finishTaskAndAdvance } from "@/lib/attempt-engine";
 
 export async function POST(request: NextRequest) {
@@ -60,19 +60,26 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  const scoring = await scoreWritingTask({
-    taskTemplate,
-    promptItem,
-    textResponse,
-    wordCount,
-    wordCountMet,
-  });
+  let scoring;
+  try {
+    scoring = await scoreWritingTask({
+      taskTemplate,
+      promptItem,
+      textResponse,
+      wordCount,
+      wordCountMet,
+    });
+  } catch (error) {
+    await prisma.taskSubmission.delete({ where: { id: submission.id } }).catch(() => undefined);
+    const message = error instanceof Error ? error.message : "La correction a échoué.";
+    return NextResponse.json({ error: message }, { status: 503 });
+  }
 
   const scoringResult = await prisma.scoringResult.create({
     data: {
       taskSubmissionId: submission.id,
       method: "ai_estimate",
-      modelUsed: SCORING_MODEL,
+      modelUsed: getScoringModel(),
       linguisticScore: scoring.linguistic,
       pragmaticScore: scoring.pragmatic,
       sociolinguisticScore: scoring.sociolinguistic,

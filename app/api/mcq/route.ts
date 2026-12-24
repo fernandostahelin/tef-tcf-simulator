@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pickMcqQuestionForTask } from "@/lib/content";
+import { toPublicMcqQuestion } from "@/lib/listening-public";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -21,15 +22,7 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // Never send the answer key (or the authoring-only dialogueScript) to the
-  // client before submission.
-  return NextResponse.json({
-    id: question.id,
-    taskTemplateId: question.taskTemplateId,
-    cecrLevel: question.cecrLevel,
-    stimulusType: question.stimulusType,
-    stimulusContent: question.stimulusContent,
-    questionText: question.questionText,
-    choices: question.choices,
-  });
+  // Never send the answer key to the client before submission.
+  // speechTurns stay off-screen and are used only when no audio file is available.
+  return NextResponse.json(toPublicMcqQuestion(question));
 }

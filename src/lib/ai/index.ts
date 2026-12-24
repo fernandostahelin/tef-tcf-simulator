@@ -2,28 +2,40 @@ import type { TaskTemplate, PromptItem } from "../content-types";
 import { OFFICIAL_DISCLAIMER } from "../content-types";
 import { anthropicProvider } from "./anthropic-provider";
 import { geminiProvider } from "./gemini-provider";
+import { extractJsonObject } from "./json";
+import { lmstudioProvider } from "./lmstudio-provider";
 import { ollamaProvider } from "./ollama-provider";
 import { openaiProvider } from "./openai-provider";
 import { buildScoringPrompt } from "./prompt";
+import { getScoringReadiness, PROVIDER_IDS, resolveProviderId } from "./resolve-provider";
 import type { ScoringOutput, ScoringProvider } from "./types";
 
 const PROVIDERS: Record<string, ScoringProvider> = {
   anthropic: anthropicProvider,
   gemini: geminiProvider,
+  lmstudio: lmstudioProvider,
   ollama: ollamaProvider,
   openai: openaiProvider,
 };
 
-const activeProviderId = process.env.AI_PROVIDER ?? "anthropic";
-const activeProvider = PROVIDERS[activeProviderId];
-if (!activeProvider) {
-  throw new Error(
-    `AI_PROVIDER invalide: "${activeProviderId}". Options disponibles: ${Object.keys(PROVIDERS).join(", ")}.`,
-  );
-}
-
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+export function getScoringProvider(): ScoringProvider {
+  const readiness = getScoringReadiness();
+  if (!readiness.ready && readiness.message) {
+    throw new Error(readiness.message);
+  }
+
+  const providerId = resolveProviderId();
+  const provider = PROVIDERS[providerId];
+  if (!provider) {
+    throw new Error(
+      `AI_PROVIDER invalide: "${providerId}". Options disponibles: ${PROVIDER_IDS.join(", ")}.`,
+    );
+  }
+  return provider;
 }
 
 export async function scoreWritingTask(params: {
@@ -34,8 +46,8 @@ export async function scoreWritingTask(params: {
   wordCountMet: boolean;
 }): Promise<ScoringOutput> {
   const { system, userContent } = buildScoringPrompt(params);
-  const rawText = await activeProvider.score(system, userContent);
-  const parsed = JSON.parse(rawText) as ScoringOutput;
+  const rawText = await getScoringProvider().score(system, userContent);
+  const parsed = JSON.parse(extractJsonObject(rawText)) as ScoringOutput;
 
   return {
     linguistic: clamp(parsed.linguistic, 0, 10),
@@ -50,6 +62,8 @@ export async function scoreWritingTask(params: {
   };
 }
 
-export const SCORING_PROVIDER_ID = activeProvider.id;
-export const SCORING_MODEL = activeProvider.modelId;
-export { OFFICIAL_DISCLAIMER };
+export function getScoringModel(): string {
+  return getScoringProvider().modelId;
+}
+
+export { OFFICIAL_DISCLAIMER, getScoringReadiness };

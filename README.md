@@ -18,7 +18,7 @@ Timed, no-backtrack practice for listening comprehension and the writing
 section · auto-scored MCQ + AI-assisted NCLC/CLB scoring · original content
 only, never real exam questions
 
-[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Generating Listening Audio](#generating-listening-comprehension-audio) · [Choosing an AI Provider](#choosing-an-ai-provider) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [How It Works](#how-it-works) · [Listening Audio](#listening-comprehension-audio) · [Choosing an AI Provider](#choosing-an-ai-provider) · [Run on a Mac with LM Studio](#run-on-a-mac-with-lm-studio) · [Contributing](#contributing)
 
 </div>
 
@@ -38,30 +38,28 @@ structure of the real exams as closely as possible, and estimating a level
 
 ## Quick Start
 
-Requires Node.js 20+ and Python 3.10+ (only needed if you want listening
-audio — see below).
+Requires Node.js 20+. Python 3.10+ is optional and only used if you want
+pre-generated listening files.
 
 ```bash
-git clone <this-repo-url>
-cd tef-tcf-simulator-starter
+git clone https://github.com/fernandostahelin/tef-tcf-simulator.git
+cd tef-tcf-simulator
 npm install
-cp .env.example .env.local
+npm run setup
 ```
 
-Open `.env.local` and set `AI_PROVIDER` plus that provider's key — pick
-whichever's easiest for you:
+`npm run setup` creates `.env.local` with **Gemini** as the default provider,
+runs `prisma db push`, and tries to generate listening audio with `edge-tts`
+(no C++ compiler). If the terminal is interactive, it asks for a free
+[Google AI Studio](https://aistudio.google.com/apikey) key.
 
-- Already have a Claude, Gemini, or ChatGPT API key? Set `AI_PROVIDER` to
-  `anthropic`, `gemini`, or `openai` and paste the key.
-- Prefer not to send anything to a third party, or want it to work offline?
-  Set `AI_PROVIDER="ollama"` and install [Ollama](https://ollama.com) — no
-  key needed. See the [provider table](#choosing-an-ai-provider) below for
-  exact env vars.
-
-Then:
+Then paste that key into `.env.local` if you skipped the prompt:
 
 ```bash
-npx prisma db push   # creates the local SQLite dev.db
+GEMINI_API_KEY="your-key"
+```
+
+```bash
 npm run dev
 ```
 
@@ -71,10 +69,13 @@ back-to-back, same order as the real exam. First time through, you'll be
 offered a short walkthrough explaining how the simulation works — it's
 optional and only ever shown once per browser.
 
-Listening audio isn't committed to the repo (see
-[below](#generating-listening-comprehension-audio)); without it, listening
-tasks will just show a broken audio player. Generate it locally first if you
-want to actually hear the dialogues.
+If the Gemini key is missing, the home page says so clearly. Listening still
+works: when no `.wav`/`.mp3` is present, the player uses the browser's French
+voice instead of a broken audio control.
+
+Prefer a local model? See [LM Studio](#run-on-a-mac-with-lm-studio) or the
+[provider table](#choosing-an-ai-provider). On a MacBook, `npm run lmstudio`
+starts LM Studio and the simulator.
 
 To stop the app, `Ctrl+C` in the terminal running `npm run dev` — that's it,
 nothing else to clean up (SQLite is a local file, no background services).
@@ -93,32 +94,52 @@ nothing else to clean up (SQLite is a local file, no background services).
 - Results show a score per section plus a combined overall estimate.
 - **The score is an educational estimate, not an official evaluation.**
 
-## Generating listening-comprehension audio
+## Listening comprehension audio
 
 Listening dialogues are scripted in `content/{tef,tcf}/comprehension_orale/questions.json`
-(who says what, in which voice) but the `.wav` files themselves are **not**
-committed — they're generated locally with
-[pocket-tts](https://github.com/kyutai-labs/pocket-tts), a small CPU-only
-text-to-speech model, so the repo stays light and every learner gets freshly
-synthesized (but deterministic-content) audio.
+(who says what, in which voice). The audio files themselves are **not**
+committed.
+
+On a fresh install the player does **not** show a broken control. If no file
+is present, it speaks the dialogue with the browser's French voice.
+
+For pre-generated files, without compiling C++:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
-pip install pocket-tts scipy
-npm run generate:audio            # generates for both TEF and TCF
-npm run generate:audio -- --exam tef   # or just one exam
-npm run generate:audio -- --force      # regenerate even if files exist
+python3 -m venv .venv-audio
+.venv-audio/bin/pip install edge-tts
+npm run generate:audio
 ```
 
-Files land in `public/audio/{tef,tcf}/comprehension_orale/` (gitignored).
-The app runs fine without this step — you just won't hear anything until
-you generate the audio.
+`npm run setup` tries that path automatically. `edge-tts` needs network
+access and writes `.mp3` files next to the expected `.wav` paths.
+
+OmniVoice Q8 remains the optional high-quality local backend. The weights
+are CC-BY-NC and stay on your machine. LM Studio can hold the two GGUF files;
+speech itself is synthesized by `omnivoice-tts`, not by LM Studio's chat server.
+
+```bash
+# Runtime, once. On Apple Silicon, pass -DGGML_METAL=ON to cmake.
+git clone --recurse-submodules https://github.com/ServeurpersoCom/omnivoice.cpp.git
+cd omnivoice.cpp && cmake -S . -B build -DGGML_METAL=ON && cmake --build build --config Release
+export OMNIVOICE_BIN="$PWD/build/omnivoice-tts"   # or copy the binary and its dylibs together
+
+# Weights, into LM Studio (or set OMNIVOICE_MODEL and OMNIVOICE_CODEC yourself)
+lms import omnivoice-base-Q8_0.gguf --user-repo Serveurperso/OmniVoice-GGUF --copy -y
+lms import omnivoice-tokenizer-Q8_0.gguf --user-repo Serveurperso/OmniVoice-GGUF --copy -y
+
+npm run generate:audio:omnivoice
+```
+
+`npm run generate:audio` uses OmniVoice when that runtime is already
+installed, otherwise `edge-tts`. Files land in
+`public/audio/{tef,tcf}/comprehension_orale/` (gitignored).
 
 ## Stack
 
 Next.js (App Router) · TypeScript · Tailwind · Prisma (SQLite in dev,
-Postgres in production) · pluggable AI scoring · pocket-tts (local, on-demand
-listening audio)
+Postgres in production) · pluggable AI scoring (Gemini by default) ·
+browser French TTS with optional edge-tts / OmniVoice listening audio
 
 ## Choosing an AI provider
 
@@ -127,13 +148,33 @@ Scoring goes through a pluggable provider (`src/lib/ai`), picked via the
 
 | `AI_PROVIDER` | Needs | Notes |
 | --- | --- | --- |
-| `anthropic` (default) | `ANTHROPIC_API_KEY` | Get a key at [console.anthropic.com](https://console.anthropic.com/). `ANTHROPIC_SCORING_MODEL` optional, defaults to `claude-opus-4-8` |
-| `gemini` | `GEMINI_API_KEY` | Free tier via [Google AI Studio](https://aistudio.google.com/apikey). `GEMINI_SCORING_MODEL` optional, defaults to `gemini-flash-latest` (an auto-updating alias, since Google retires dated model names quickly) |
+| `gemini` (default) | `GEMINI_API_KEY` | Free tier via [Google AI Studio](https://aistudio.google.com/apikey). `GEMINI_SCORING_MODEL` optional, defaults to `gemini-flash-latest` (an auto-updating alias). `gemini-2.5-flash` is retired and currently routes to a newer Flash-Lite model. Gemma IDs such as `gemma-3-27b-it` also work: if the model rejects system instructions or JSON schema mode, scoring falls back to prompt-based JSON extraction |
+| `anthropic` | `ANTHROPIC_API_KEY` | Get a key at [console.anthropic.com](https://console.anthropic.com/). `ANTHROPIC_SCORING_MODEL` optional, defaults to `claude-opus-4-8` |
 | `openai` | `OPENAI_API_KEY` | Get a key at [platform.openai.com](https://platform.openai.com/api-keys). `OPENAI_SCORING_MODEL` optional, defaults to `gpt-5` |
+| `lmstudio` | A running [LM Studio](https://lmstudio.ai) local server | No API key, runs fully locally/offline. `npm run lmstudio` finds lms, runs `lms server start`, loads a model, and opens the app. Start the server with `lms server start`, load a model with `lms load <model>` (`lms ls` lists what is already installed). `LMSTUDIO_BASE_URL` optional, defaults to `http://localhost:1234/v1`. `LMSTUDIO_SCORING_MODEL` is the model key from `lms ls` |
 | `ollama` | A running [Ollama](https://ollama.com) instance | No API key, runs fully locally/offline. `OLLAMA_BASE_URL` optional, defaults to `http://localhost:11434`. `OLLAMA_SCORING_MODEL` optional, defaults to `llama3.1` — pull it first with `ollama pull llama3.1`. Use a model that supports structured JSON output for reliable scoring |
+
+Local models: use a French-capable **7B–8B instruct** model such as
+**Qwen2.5-7B-Instruct** or **Llama-3.1-8B-Instruct** (Q4). Expect about
+**4–5 GB** to download and **8 GB RAM** minimum. Tiny models under 3B
+produce unreliable NCLC/CLB scores.
 
 Adding another provider means implementing the small `ScoringProvider`
 interface in `src/lib/ai/` and registering it in `src/lib/ai/index.ts`.
+
+## Run on a Mac with LM Studio
+
+On a MacBook, `npm run lmstudio` finds `~/.lmstudio/bin/lms`, starts the local server, loads a model, and opens the simulator:
+
+```bash
+npm install
+npm run lmstudio
+```
+
+Choose a model with `--model` or `LMSTUDIO_MODEL`. Prefer Qwen2.5-7B-Instruct
+or Llama-3.1-8B-Instruct (Q4, ~4–5 GB, 8 GB RAM). Models under 3B are too
+small for reliable scoring. Check the local server with `npm run lmstudio -- doctor`.
+If `lms` is missing, run `~/.lmstudio/bin/lms bootstrap`.
 
 ## Contributing
 

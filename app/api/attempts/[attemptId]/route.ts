@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getExamDefinition, getExamSection, getMcqQuestion, getTaskTemplate } from "@/lib/content";
 import { OFFICIAL_DISCLAIMER } from "@/lib/content-types";
+import { toSpeechTurns } from "@/lib/listening-public";
 
 export async function GET(
   _request: NextRequest,
@@ -45,6 +46,7 @@ export async function GET(
           correctChoiceId: question?.correctChoiceId,
           selectedChoiceId: s.selectedChoiceId,
           stimulusContent: question?.stimulusContent,
+          speechTurns: toSpeechTurns(question?.dialogueScript),
           isCorrect: s.scoringResult?.isCorrect ?? null,
         };
       }
